@@ -60,6 +60,49 @@ function ArticleNotFound({ slug }) {
   );
 }
 
+// ─── Share buttons ────────────────────────────────────────────────────────────
+// Review note #191. Instagram has no web share link, so phones get the system
+// share sheet (which includes Instagram) and every visitor can copy the link.
+const SHARE_ICONS = {
+  Facebook: "M22 12a10 10 0 10-11.560 9.880v-6.990H7.900V12h2.540V9.800c0-2.510 1.490-3.890 3.780-3.890 1.090 0 2.240.2 2.240.2v2.460h-1.260c-1.240 0-1.630.77-1.630 1.560V12h2.770l-.44 2.890h-2.330v6.990A10 10 0 0022 12z",
+  X: "M18.240 2.250h3.310l-7.230 8.260 8.500 11.240h-6.660l-5.210-6.820-5.970 6.820H1.680l7.730-8.840L1.250 2.250h6.830l4.710 6.230zm-1.160 17.520h1.830L7.080 4.130H5.120z",
+};
+
+function ShareButtons({ article }) {
+  const [copied, setCopied] = useND(false);
+  const url = `${window.location.origin}/insights/news/${article.slug}`;
+  const u = encodeURIComponent(url);
+  const t = encodeURIComponent(article.title);
+  const links = [
+    ["LinkedIn", `https://www.linkedin.com/sharing/share-offsite/?url=${u}`],
+    ["Facebook", `https://www.facebook.com/sharer/sharer.php?u=${u}`],
+    ["X", `https://twitter.com/intent/tweet?url=${u}&text=${t}`],
+  ];
+  const copy = () => navigator.clipboard.writeText(url).then(() => {
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2500);
+  });
+  return (
+    <div className="nws-share">
+      <span className="nws-share-label">Share</span>
+      {links.map(([name, href]) => (
+        <a key={name} href={href} target="_blank" rel="noopener noreferrer" aria-label={`Share on ${name}`} title={`Share on ${name}`}>
+          {name === "LinkedIn" ? <window.LinkedInIcon /> : (
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={SHARE_ICONS[name]} /></svg>
+          )}
+        </a>
+      ))}
+      <a href={`mailto:?subject=${t}&body=${u}`} aria-label="Share by email" title="Share by email">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7" /></svg>
+      </a>
+      <button type="button" className="nws-share-text" onClick={copy} aria-live="polite">{copied ? "Link copied" : "Copy link"}</button>
+      {navigator.share && (
+        <button type="button" className="nws-share-text" onClick={() => navigator.share({ title: article.title, url }).catch(() => {})}>More</button>
+      )}
+    </div>
+  );
+}
+
 // ─── Article detail ───────────────────────────────────────────────────────────
 function ArticleDetail({ article, all }) {
   const cc = CATEGORY_COLORS[article.category] || { bg: "#374151", text: "#fff" };
@@ -85,6 +128,7 @@ function ArticleDetail({ article, all }) {
       <section className="nws-detail-content">
         <div className="ceg-container">
           <article className="nws-detail-article">
+            <ShareButtons article={article} />
             <p className="nws-detail-lede">{article.excerpt}</p>
             {article.body.map((para, i) => (
               <p key={i} className="nws-detail-body">{para}</p>

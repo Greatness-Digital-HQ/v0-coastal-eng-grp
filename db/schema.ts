@@ -115,6 +115,10 @@ export const jobOpenings = pgTable("job_openings", {
   division: text("division").notNull().default(""),
   location: text("location").notNull().default(""),
   type: text("type").notNull().default("Full-time"),
+  /** One or two sentences shown when the position is opened on /careers. */
+  description: text("description").notNull().default(""),
+  /** The job's own posting (Paylocity, later UKG). Blank opens the full job board. */
+  url: text("url").notNull().default(""),
   status: status(),
   sortOrder: integer("sort_order").notNull().default(0),
   createdAt: createdAt(),
@@ -168,7 +172,7 @@ export const inquiries = pgTable(
     id: uuid("id").primaryKey().defaultRandom(),
     /** The reference the visitor sees on the success screen and in their email. */
     ref: text("ref").notNull().unique(),
-    /** contact_page: the 3-step form on /contact. contact_band: the short form on other pages. */
+    /** contact_page: the form on /contact. contact_band: the short form on other pages. */
     source: text("source", { enum: ["contact_page", "contact_band"] }).notNull(),
     inquiryType: text("inquiry_type").notNull().default(""),
     projectTypes: text("project_types").array().notNull().default([]),

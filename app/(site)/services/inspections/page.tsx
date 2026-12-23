@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import CegPage from "@/app/CegPage"
 import { serviceMetadata, serviceJsonLd } from "../service-seo"
 
-const SERVICE_KEY = "marine-services"
+const SERVICE_KEY = "inspections"
 
 export const metadata: Metadata = serviceMetadata(SERVICE_KEY)
 

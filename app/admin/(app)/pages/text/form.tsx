@@ -172,10 +172,6 @@ export function PageTextForm({ initial, defaults }: { initial: PageText; default
         <div className="space-y-4">
           <TextField id="cp" label="Headline" max={120} value={t.careers.pitch} onChange={(v) => careers("pitch", v)} />
           <TextArea id="cl" label="Introduction" max={900} rows={4} value={t.careers.lede} onChange={(v) => careers("lede", v)} />
-          <div>
-            <p className="mb-2 text-sm font-medium">Benefits</p>
-            <PairRows rows={t.careers.benefits} onChange={(v) => careers("benefits", v)} keys={["h", "v"]} labels={["Heading", "Details"]} max={8} long empty={{ h: "", v: "" }} />
-          </div>
         </div>
       </Section>
 

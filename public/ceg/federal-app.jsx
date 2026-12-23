@@ -292,7 +292,7 @@ function FedProjects() {
         </div>
 
         <div style={{ textAlign: "center", marginTop: 40 }}>
-          <a href="/projects/featured-work#market=Federal" className="fed-project-link">View All Federal Projects →</a>
+          <a href="/projects/featured-work" className="fed-project-link">View All Projects →</a>
         </div>
 
         <div className="fed-callout-band">

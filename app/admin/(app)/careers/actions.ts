@@ -11,7 +11,16 @@ import { audit } from "@/lib/server-utils"
 
 function fields(form: FormData) {
   const s = (k: string, n: number) => String(form.get(k) ?? "").trim().slice(0, n)
-  return { title: s("title", 120), division: s("division", 60), location: s("location", 80), type: s("type", 40) || "Full-time" }
+  // Only web links: the address becomes the Apply button's href.
+  const url = s("url", 500)
+  return {
+    title: s("title", 120),
+    division: s("division", 60),
+    location: s("location", 80),
+    type: s("type", 40),
+    description: s("description", 600),
+    url: /^https?:\/\//i.test(url) ? url : "",
+  }
 }
 
 function done() {

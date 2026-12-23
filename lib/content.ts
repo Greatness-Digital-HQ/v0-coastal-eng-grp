@@ -56,7 +56,7 @@ export type SiteContact = { phone: string; email: string; locations: { name: str
 export type SiteContent = {
   projects: SiteProject[]
   news: SiteArticle[]
-  openRoles: { title: string; division: string; location: string; type: string }[]
+  openRoles: { title: string; division: string; location: string; type: string; description: string; url: string }[]
   leaders: { name: string; title: string; image: string | null; bio: string; responsibility: string }[]
   contact: SiteContact | null
   /** Editable page text; null until someone saves it (the site then keeps its built-in copy). */
@@ -134,7 +134,7 @@ async function load(): Promise<SiteContent> {
   return {
     projects: projects.map(toSiteProject),
     news: news.map(toSiteArticle),
-    openRoles: roles.map((r) => ({ title: r.title, division: r.division, location: r.location, type: r.type })),
+    openRoles: roles.map((r) => ({ title: r.title, division: r.division, location: r.location, type: r.type, description: r.description, url: r.url })),
     leaders: leaders.map((l) => ({ name: l.name, title: l.title, image: l.image || null, bio: l.bio, responsibility: l.responsibility })),
     contact: (contact.find((c) => c.key === "contact")?.value as SiteContact | undefined) ?? null,
     text: contact.some((c) => c.key === "page_text") ? withDefaults(contact.find((c) => c.key === "page_text")?.value) : null,
@@ -148,7 +148,7 @@ export function todayInNewYork(): string {
 
 // Also refreshed hourly, so a scheduled article goes live on its date
 // without anyone saving anything.
-const cached = unstable_cache(load, ["ceg-site-content-v2"], { tags: [CONTENT_TAG], revalidate: 3600 })
+const cached = unstable_cache(load, ["ceg-site-content-v3"], { tags: [CONTENT_TAG], revalidate: 3600 })
 
 /**
  * The published content, or null when there is no database or it can't be

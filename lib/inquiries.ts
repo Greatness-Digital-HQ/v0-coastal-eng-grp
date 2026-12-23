@@ -22,6 +22,7 @@ const PROJECT_TYPE_LABELS: Record<string, string> = {
   engineering: "Marine Engineering",
   construction: "Marine Construction",
   dredging: "Dredging",
+  inspections: "Underwater Inspections",
   "marine-services": "Marine Services",
   federal: "Federal Contract",
 }

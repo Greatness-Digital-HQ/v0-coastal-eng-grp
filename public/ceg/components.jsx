@@ -334,7 +334,7 @@ function MegaPanel({ navKey, item, data, shared }) {
                   navKey === "capabilities"
                     ? `/services/${f.key}`
                     : navKey === "markets"
-                      ? (f.key === "federal" ? "/markets/federal" : `/projects/featured-work#market=${encodeURIComponent(f.name)}`)
+                      ? (f.key === "federal" ? "/markets/federal" : "/markets")
                       : "#"
                 }
                 className="ceg-mega-feature-card">
@@ -407,7 +407,7 @@ const HOME_TEXT_DEFAULT = {
   heroLine1: "Marine Infrastructure.",
   heroLine2: "Engineered, Built, and Maintained.",
   heroEmphasis: "Engineered",
-  heroLede: "Coastal Engineering Group self-performs marine construction, dredging, commercial diving, underwater inspection, and waterfront engineering throughout the Eastern United States.",
+  heroLede: "Coastal Engineering Group self-performs Commercial Diving, Dredging, Marine Construction, Marine Engineering, Salvage, Underwater Inspections, Waterfront Engineering, and all facets of Marine Services throughout the United States.",
   heroButton: "Learn More",
   introHeading: "One Team Above and Below the Waterline.",
   introParagraphs: [
@@ -434,7 +434,7 @@ function HeroStats({ theme, data }) {
     : [t.heroLine2, null];
   return (
     <section className="ceg-hero hero-stats">
-      <div className="ceg-hero-background" aria-hidden style={{backgroundImage: "url('/assets/hero-background.webp')"}} />
+      <div className="ceg-hero-background" aria-hidden style={{backgroundImage: "url('/assets/hero-dredge-rowena.webp')", backgroundPosition: "right center"}} />
       <div className="ceg-hero-video-scrim" />
       <div className="ceg-container ceg-hero-stats-center">
         <h1 className="ceg-h1 serif">
@@ -544,7 +544,7 @@ const PHOTO_BY_KIND = {
   diving:       U("1582967788606-a171c1080cb0"), // scuba diver
   dredging:     U("1494412519320-aa613dfb7738"), // working harbor
   engineering:  U("1486325212027-8081e485255e"), // bridge engineering
-  "marine-services": U("1516937941344-00b4e0337589"), // tugboat
+  inspections: U("1516937941344-00b4e0337589"),
 };
 const PHOTO_BY_MARKET = {
   federal:       U("1457449940276-e8deed18bfff"), // navy ship at sea
@@ -911,11 +911,14 @@ function MarketPhoto({ marketKey }) {
 // page was removed. Real photos (not the Unsplash PlaceholderPhoto
 // placeholders) for the same five divisions, matching what the grid used.
 const CAP_PHOTOS = {
-  construction: "/assets/marine-construction.webp",
-  engineering: "/assets/marine-engineering.webp",
-  dredging: "/assets/dredging.webp",
+  // Review notes #180-185. The pipe-lift photo moved from Engineering to
+  // Construction (#182), and the waving diver is Commercial Diving (#185).
+  construction: "/assets/marine-engineering.webp",
+  engineering: "/assets/marine-engineering-field.webp",
+  dredging: "/assets/dredging-rowena.webp",
+  // TODO(client): swap in Kevin's gate photo ("UWI pic.jpg", #184).
+  inspections: "/assets/underwater-inspections.webp",
   diving: "/assets/commercial-diving.webp",
-  "marine-services": "/assets/marine-services.webp",
 };
 
 function Capabilities({ theme, data }) {
@@ -997,7 +1000,7 @@ const DIV_ICON = {
   engineering: "M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4",
   dredging: "M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M3 12h.01M3 8h.01M3 16h.01",
   diving: "M12 8a2 2 0 100-4 2 2 0 000 4zm0 0v13m0 0a8 8 0 01-8-8h2m6 8a8 8 0 008-8h-2",
-  "marine-services": "M3 13l1.5 5.5a2 2 0 001.92 1.5h11.16a2 2 0 001.92-1.5L21 13M3 13l9-4 9 4M3 13h18M12 3v6",
+  inspections: "M21 21l-5.2-5.2M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15zM7.5 10.5l2.2 2.2 3.8-4.2",
 };
 
 // ─── Divisions section ──────────────────────────────────────────────────────────
@@ -1408,30 +1411,8 @@ function Footer({ theme, data }) {
               <a href="/careers">Open positions</a>
             </div>
           </div>
-          <div className="ceg-footer-mid-block ceg-footer-mid-cta ceg-footer-mid-cta--vendor">
-            <div className="ceg-footer-mid-h">Vendor Portal</div>
-            <div className="ceg-footer-mid-v">
-              Submit W-9, certifications, and capability statements.
-            </div>
-            <a href="#vendor-portal" className="ceg-footer-cta-link">
-              Partner with us
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden>
-                <path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" strokeWidth="1.4"/>
-              </svg>
-            </a>
-          </div>
-          <div className="ceg-footer-mid-block ceg-footer-mid-cta ceg-footer-mid-cta--employee">
-            <div className="ceg-footer-mid-h">Employee Portal</div>
-            <div className="ceg-footer-mid-v">
-              Access timesheets, benefits, payroll, and internal resources.
-            </div>
-            <a href="#employee-portal" className="ceg-footer-cta-link">
-              Sign in
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden>
-                <path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" strokeWidth="1.4"/>
-              </svg>
-            </a>
-          </div>
+          {/* The Vendor and Employee Portal boxes are hidden until both portals
+              exist (Dec 23, 2026 call). They are in git history. */}
         </div>
 
         <div className="ceg-footer-bottom">
@@ -1640,49 +1621,149 @@ function WhyCEG({ theme, data }) {
   );
 }
 
-// ─── Featured Projects section ──────────────────────────────────────────────────
-// Photo-only masonry gallery, replacing the old filterable card grid — per
-// Kevin's reference, no titles/blurbs/filters, just proof-of-work photos and
-// one link out to the real projects page. Fixed 9-tile bento (3 columns x 3
-// rows worth of tiles, some spanning) — 9 divides evenly into 3 columns with
-// no leftover row, which 8 didn't. PROJECTS only has 8 real project photos
-// today, so the 9th tile is a standalone decorative photo (not a fabricated
-// project record — there's no real client/scope info behind this one).
-const GALLERY_EXTRA_PHOTO = { image: "/assets/cta-diver-crane.webp", title: "Marine construction fieldwork", slug: null };
+// ─── Project cards and carousel ─────────────────────────────────────────────
+// Shared by the homepage, the Projects page, and the service pages. Blank
+// details (client, state, year) are left out rather than shown empty.
+function projectMeta(p) {
+  return [p.client, p.state, p.year].filter(Boolean);
+}
 
+function ProjectCard({ p, href, tabIndex }) {
+  const market = window.CEG_DATA.MARKETS.find((m) => m.name === p.market);
+  return (
+    <a href={href || `/projects/${p.slug}`} className="prj-card" tabIndex={tabIndex}>
+      <div className="prj-card-media">
+        <img src={p.image || "/assets/commercial-diving.webp"} alt={p.imageAlt || p.title} loading="lazy" />
+        {p.market && <span className="prj-card-market" style={{ background: (market && market.color) || "#374151", color: "#fff" }}>{p.market}</span>}
+      </div>
+      <div className="prj-card-body">
+        <div className="prj-card-meta">
+          {projectMeta(p).map((v, i) => (
+            <React.Fragment key={i}>
+              {i > 0 && <span className="prj-card-dot">·</span>}
+              <span>{v}</span>
+            </React.Fragment>
+          ))}
+        </div>
+        <h3 className="prj-card-title">{p.title}</h3>
+        <p className="prj-card-blurb">{p.blurb}</p>
+        <div className="prj-card-foot">
+          <span className="prj-card-tag">{p.tag}</span>
+          <span className="prj-card-cta">{href ? "View Projects →" : "View Project →"}</span>
+        </div>
+      </div>
+    </a>
+  );
+}
+
+// A row of project cards that scrolls by swipe, trackpad, or the arrows, and
+// loops. With `autoplay` it also moves on by itself, pausing on hover, on
+// keyboard focus, off screen, and when the visitor presses pause or prefers
+// reduced motion. The list is rendered twice so the loop has no visible seam;
+// the second copy is hidden from keyboards and screen readers.
+function ProjectCarousel({ projects, hrefFor, autoplay = 0, label = "Projects", dark }) {
+  const trackRef = useRef(null);
+  const wrapRef = useRef(null);
+  const [loops, setLoops] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const [index, setIndex] = useState(0);
+  const n = projects.length;
+  const ids = projects.map((p) => p.slug).join("|");
+
+  const step = () => {
+    const [a, b] = trackRef.current.children;
+    return b ? b.offsetLeft - a.offsetLeft : a.offsetWidth;
+  };
+
+  // Only loop (and show controls) when there are more cards than fit.
+  useEffect(() => {
+    const t = trackRef.current;
+    t.scrollTo({ left: 0, behavior: "instant" });
+    setIndex(0);
+    const measure = () => setLoops(n > 1 && n > Math.round(t.clientWidth / step()));
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [ids]);
+
+  const move = (dir) => {
+    const t = trackRef.current;
+    const s = step();
+    let at = Math.round(t.scrollLeft / s);
+    // Jump by a whole list first, so there is always a card to scroll to.
+    if (dir > 0 && at >= n) at -= n;
+    if (dir < 0 && at <= 0) at += n;
+    t.scrollTo({ left: at * s, behavior: "instant" });
+    const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    t.scrollTo({ left: (at + dir) * s, behavior: smooth ? "smooth" : "instant" });
+  };
+
+  useEffect(() => {
+    if (!autoplay || !loops || paused) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const el = wrapRef.current;
+    let onScreen = false;
+    const io = new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; }, { threshold: 0.25 });
+    io.observe(el);
+    const timer = setInterval(() => {
+      if (onScreen && !document.hidden && !el.matches(":hover") && !el.querySelector(":focus-visible")) move(1);
+    }, autoplay);
+    return () => { clearInterval(timer); io.disconnect(); };
+  }, [autoplay, loops, paused, ids]);
+
+  const cards = loops ? [...projects, ...projects] : projects;
+  return (
+    <div className={`prj-carousel ${dark ? "is-dark" : ""}`} ref={wrapRef} role="region" aria-roledescription="carousel" aria-label={label}>
+      <div className="prj-carousel-track" ref={trackRef}
+        onScroll={() => setIndex(Math.round(trackRef.current.scrollLeft / step()) % n)}>
+        {cards.map((p, i) => (
+          <div key={i} className="prj-carousel-item" aria-hidden={i >= n ? "true" : undefined}>
+            <ProjectCard p={p} href={hrefFor && hrefFor(p)} tabIndex={i >= n ? -1 : undefined} />
+          </div>
+        ))}
+      </div>
+      {loops && (
+        <div className="prj-carousel-bar">
+          <span className="prj-carousel-count">{index + 1} of {n}</span>
+          <div className="prj-carousel-btns">
+            {autoplay > 0 && (
+              <button type="button" onClick={() => setPaused(!paused)} aria-label={paused ? "Start rotating projects" : "Pause rotating projects"}>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">{paused ? <path d="M4 2.5v11l9-5.5z" /> : <path d="M4 3h3v10H4zM9 3h3v10H9z" />}</svg>
+              </button>
+            )}
+            <button type="button" onClick={() => move(-1)} aria-label="Previous project">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+            </button>
+            <button type="button" onClick={() => move(1)} aria-label="Next project">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ─── Featured Projects section ──────────────────────────────────────────────
+// A constantly rotating row of project cards; any card opens the main Projects
+// page (Dec 23, 2026 call).
 function FeaturedProjects({ theme, data }) {
   const headRef = useReveal(0.2);
-  const galleryRef = useReveal(0.1);
-  const photos = [...data.PROJECTS.slice(0, 8), GALLERY_EXTRA_PHOTO];
-
+  if (!data.PROJECTS.length) return null;
   return (
     <section id="featured-projects" className="ceg-section ceg-featured-projects">
       <div className="ceg-container">
-
-        {/* Section header — centered */}
         <div className="ceg-featured-projects-head ceg-reveal-fade-up" ref={headRef}>
           <Eyebrow accent>Projects</Eyebrow>
           <h2 className="ceg-h2">Selected Marine Infrastructure Projects</h2>
           <p className="ceg-featured-projects-subhead">
-            Representative work across marine construction, dredging, engineering, underwater inspection, and commercial diving throughout the Eastern United States.
+            Representative work across marine construction, marine engineering, dredging, underwater inspections, and commercial diving.
           </p>
         </div>
-
-        {/* Pure photo showcase, not links to individual project pages — the
-            one way out of this section is "View All Projects" below. */}
-        <div className="ceg-project-gallery ceg-reveal-stagger-grid" ref={galleryRef}>
-          {photos.map((project, i) => (
-            <div key={project.slug || i} className={`ceg-gallery-tile ceg-gallery-tile-${i + 1}`}>
-              <img src={project.image} alt={project.title} loading="lazy" />
-            </div>
-          ))}
-        </div>
-
-        {/* View All Projects link */}
+        <ProjectCarousel projects={data.PROJECTS} hrefFor={() => "/projects/featured-work"} autoplay={3500} label="Selected projects" dark />
         <div className="ceg-featured-projects-footer">
           <a href="/projects/featured-work" className="ceg-featured-projects-all">View All Projects →</a>
         </div>
-
       </div>
     </section>
   );
@@ -1920,7 +2001,7 @@ function FinalCTA({ data }) {
 const MARKET_HEX_PHOTOS = {
   federal: "/assets/federal-hero-bg.webp",
   transportation: "/assets/railroad-bridge-inspection.webp",
-  ports: "/assets/marine-services.webp",
+  ports: "/assets/projects/usna-farragut-field-seawall-qaqc.webp",
   water: "/assets/water-tank-repair.webp",
   dams: "/assets/federal-project-dam.webp",
   "energy-industrial": "/assets/cable-relocation.webp",
@@ -2136,5 +2217,5 @@ Object.assign(window, {
   applyThemeVars,
   Eyebrow, Btn, UtilityBar, Nav, Hero, PlaceholderPhoto, MarketPhoto,
   Capabilities, WhyCEG, FeaturedProjects, Careers, CertificationsBar, Locations, Divisions, Projects, VOSBBand, ClientsStrip, ContactBand, FinalCTA, Footer, MobileMenu,
-  NarrativeIntro, IntegratedDelivery, LinkedInIcon,
+  NarrativeIntro, IntegratedDelivery, LinkedInIcon, ProjectCard, ProjectCarousel, projectMeta,
 });

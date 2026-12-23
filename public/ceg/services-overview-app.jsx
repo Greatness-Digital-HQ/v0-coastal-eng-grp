@@ -25,7 +25,7 @@ function ServicesOverviewHero() {
             <span className="ceg-eyebrow-mark" />
             <span>Services</span>
           </div>
-          <h1 className="ceg-sr-only">Marine Construction, Engineering, Dredging &amp; Diving Services</h1>
+          <h1 className="ceg-sr-only">Marine Construction, Engineering, Dredging, Underwater Inspection &amp; Diving Services</h1>
         </div>
       </div>
     </section>

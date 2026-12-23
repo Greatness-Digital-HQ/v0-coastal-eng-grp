@@ -8,9 +8,7 @@
 // placeholder executives (and their headshots in public/assets/leadership-*)
 // were never supplied by Coastal and must not be used. Add further cards only
 // once Coastal provides verified names, titles, credentials, and headshots.
-// Order when added: CEO, COO or senior operations leader, then division
-// leaders (Construction, Engineering, Dredging, Diving / Marine Operations),
-// then shared services.
+// Chad, Joseph, and Michelle: bios supplied by Coastal in review note #187.
 
 const { useState: useLS, useEffect: useLE } = React;
 
@@ -25,8 +23,28 @@ const LEADERSHIP_DATA = {
       bio: "Kevin leads Coastal's strategic growth, technical direction, and major client relationships. He holds a bachelor's degree in civil engineering and a master's degree in construction engineering and is licensed as a Professional Engineer in multiple states. His experience spans underwater inspection, marine construction, dredging, engineering, and federal contracting.",
       responsibility: "Corporate strategy, acquisitions, technical oversight, key clients, and executive leadership.",
     },
+    {
+      name: "Chad Kasin",
+      title: "Chief Operating Officer",
+      image: null,
+      bio: "Chad drives Coastal's corporate operations, strategic growth, business development, and organizational expansion. Having built his career within the commercial diving and marine contracting industries, he brings an uncommon combination of firsthand operational experience, executive leadership, and business acumen. His expertise spans commercial diving, marine construction, marine salvage, and complex operational management. Chad leverages this foundation to expand market presence, develop strategic partnerships, build scalable business operations, and position Coastal for sustainable, long-term growth. He champions a culture of accountability, innovation, and operational excellence across the organization.",
+      responsibility: "Corporate operations, strategic planning, business development, market expansion, organizational development, and business performance.",
+    },
+    {
+      name: "Joseph Volino",
+      title: "Vice President",
+      image: null,
+      bio: "Joe leads Coastal's operational divisions, directing the planning and execution of complex commercial diving, marine construction, dredging, and waterfront infrastructure projects. With a career deeply rooted in commercial diving and marine contracting, Joe brings extensive firsthand industry experience and seasoned operational judgment to every level of project execution. His ability to bridge the demands of field operations with sound business practices translates complex project requirements into safe, efficient, and commercially successful solutions. Joe drives operational readiness, resource optimization, project profitability, and continuous improvement while maintaining Coastal's commitment to exceptional workmanship and client satisfaction.",
+      responsibility: "Operational leadership, project execution, resource management, operational safety, quality assurance, and project profitability.",
+    },
+    {
+      name: "Michelle Evans",
+      title: "Corporate Services Manager",
+      image: null,
+      bio: "Michelle leads Coastal's corporate services division, providing the organizational and business infrastructure essential to a dynamic and expanding enterprise. Her leadership brings together financial administration, human resources, proposal management, corporate compliance, and business systems to strengthen organizational performance and support strategic growth.\n\nWith a keen understanding of the relationship between effective business practices and operational success, Michelle is instrumental in developing scalable internal processes, strengthening corporate governance, and fostering a culture of accountability and professionalism. Working closely with executive and operational leadership, she ensures Coastal's business infrastructure evolves alongside its expanding market presence, workforce, and operational capabilities.",
+      responsibility: "Corporate services leadership, financial administration, human capital management, corporate governance, business process optimization, proposal management, and organizational development.",
+    },
   ],
-  pending: "Additional division and shared-services leadership profiles are being finalized.",
 };
 // Profiles published in the dashboard replace the built-in card (see data.jsx).
 if (window.CEG_DB) LEADERSHIP_DATA.leaders = window.CEG_DB.leaders;
@@ -60,7 +78,7 @@ function LeadershipGrid() {
               <div className="ceg-leader-info">
                 <h2 className="ceg-leader-name">{leader.name}</h2>
                 <span className="ceg-leader-title">{leader.title}</span>
-                <p className="ceg-leader-bio">{leader.bio}</p>
+                {leader.bio.split(/\n\s*\n/).map((p, j) => (<p key={j} className="ceg-leader-bio">{p}</p>))}
                 {leader.responsibility && (
                   <p className="ceg-leader-resp">
                     <strong>Responsibility:</strong> {leader.responsibility}
@@ -70,9 +88,6 @@ function LeadershipGrid() {
             </div>
           ))}
         </div>
-        {LEADERSHIP_DATA.pending && (
-          <p className="ceg-leader-pending">{LEADERSHIP_DATA.pending}</p>
-        )}
       </div>
     </section>
   );

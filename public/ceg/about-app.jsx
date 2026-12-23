@@ -13,7 +13,7 @@ const ABOUT_DATA = {
     headline: "OUR STORY",
     lede: [
       "Coastal Engineering Group was built on a straightforward principle: engineering knowledge and hands-on construction experience belong together. Understanding how a structure is built, and the conditions crews face in the field, helps us develop practical solutions to challenging marine infrastructure problems.",
-      "As Coastal has grown, we have expanded our capabilities across marine construction, engineering, dredging, commercial diving, and marine support. We serve federal, state, and local government agencies, waterfront asset owners, and prime contractors, with the ability to mobilize for projects throughout the United States. Our teams help clients inspect, repair, build, and maintain critical infrastructure.",
+      "As Coastal has grown, we have expanded our capabilities across marine construction, marine engineering, dredging, underwater inspections, and commercial diving. We serve federal, state, and local government agencies, waterfront asset owners, and prime contractors, with the ability to mobilize for projects throughout the United States. Our teams help clients inspect, repair, build, and maintain critical infrastructure.",
       "Our veteran-owned roots shape how we work: prepare thoroughly, communicate directly, and take responsibility for the outcome. Safety is a core value that guides how we plan, make decisions, and execute every project, with the goal of sending every team member home safely each day. Whether assessing a submerged structure or executing a complex waterfront repair, we bring practical thinking, technical discipline, and a commitment to the people who depend on our work.",
     ],
   },
@@ -32,6 +32,52 @@ function AboutHero() {
         </div>
       </div>
       <div className="ceg-about-hero-accent" aria-hidden="true" />
+    </section>
+  );
+}
+
+// ─── The Coastal Standard ─────────────────────────────────────────────────────
+// Mission, Vision, and Core Values, verbatim from review note #186.
+const COASTAL_STANDARD = {
+  statements: [
+    { h: "Mission", p: "To build, protect, and restore marine infrastructure through skilled people, disciplined execution, and an uncompromising commitment to safety." },
+    { h: "Vision", p: "To build an enduring company defined by exceptional people, trusted partnerships, and excellence in marine infrastructure." },
+  ],
+  values: [
+    { h: "Intelligence", p: "Think critically" },
+    { h: "Integrity", p: "Act with conviction" },
+    { h: "Initiative", p: "Lead the way" },
+  ],
+};
+
+function CoastalStandard() {
+  return (
+    <section className="cst-section" aria-labelledby="cst-h">
+      <div className="ceg-container">
+        <h2 id="cst-h" className="cst-h">The Coastal Standard</h2>
+        <div className="cst-grid">
+          <img className="cst-photo" src="/assets/projects/pa-dcnr-eastern-dams-outlet-inspection.webp" alt="Coastal crew setting up a confined space entry at a dam" loading="lazy" />
+          <div className="cst-statements">
+            {COASTAL_STANDARD.statements.map((s) => (
+              <div key={s.h}>
+                <h3 className="cst-label">{s.h}</h3>
+                <p className="cst-statement">{s.p}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+        <h3 className="cst-label cst-values-label">Core Values</h3>
+        <ul className="cst-values">
+          {COASTAL_STANDARD.values.map((v) => (
+            <li key={v.h}><strong>{v.h}</strong><span>{v.p}</span></li>
+          ))}
+        </ul>
+        <div className="cst-photos">
+          <img src="/assets/projects/potomac-river-intake-cleaning.webp" alt="Coastal dive crew working from a barge" loading="lazy" />
+          <img src="/assets/projects/njdot-type-2-bridge-culvert-inspections.webp" alt="Diver and tender preparing for a bridge inspection" loading="lazy" />
+          <img src="/assets/projects/usna-farragut-field-seawall-qaqc.webp" alt="Cranes on a seawall repair project in Annapolis" loading="lazy" />
+        </div>
+      </div>
     </section>
   );
 }
@@ -55,6 +101,7 @@ function AboutApp() {
       <window.Nav theme={theme} data={data} conceptKey="drydock" onMobileOpen={() => setMobileOpen(true)} />
       <main>
         <AboutHero />
+        <CoastalStandard />
       </main>
       <window.Footer theme={theme} data={data} />
       <window.MobileMenu open={mobileOpen} onClose={() => setMobileOpen(false)} data={data} />

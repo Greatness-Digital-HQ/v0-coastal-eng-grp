@@ -5,7 +5,7 @@ import { db, schema } from "@/db"
 import { newRef, notifyInquiry } from "@/lib/inquiries"
 import { allow, ipHash, requestOrigin } from "@/lib/server-utils"
 
-// Both public forms post here: the 3-step form on /contact (bid-app.jsx) and
+// Both public forms post here: the form on /contact (bid-app.jsx) and
 // the short ContactBand form (components.jsx). Every submission is saved to
 // the dashboard inbox; email goes out after the response.
 
@@ -45,8 +45,8 @@ export async function POST(request: Request) {
   if (body.source === "contact_band" && (!body.org || !body.description)) {
     return NextResponse.json({ ok: false, error: "Please fill in your company and a short scope summary." }, { status: 400 })
   }
-  if (body.source === "contact_page" && !body.org) {
-    return NextResponse.json({ ok: false, error: "Please enter your organization." }, { status: 400 })
+  if (body.source === "contact_page" && !body.description) {
+    return NextResponse.json({ ok: false, error: "Please enter a comment." }, { status: 400 })
   }
 
   const ip = await ipHash()
