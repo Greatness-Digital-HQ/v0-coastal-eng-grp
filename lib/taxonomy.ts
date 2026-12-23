@@ -14,15 +14,15 @@ export const MARKETS = [
 /** `tag` is the short label the homepage project cards show for a project's first service. */
 export const SERVICES = [
   { key: "construction", name: "Marine Construction", tag: "Construction" },
-  { key: "engineering", name: "Marine Engineering & Inspection", tag: "Engineering" },
+  { key: "engineering", name: "Marine Engineering", tag: "Engineering" },
   { key: "dredging", name: "Dredging", tag: "Dredging" },
-  { key: "diving", name: "Commercial Diving & Underwater Construction", tag: "Diving" },
-  { key: "marine-services", name: "Fleet & Marine Support", tag: "Marine Services" },
+  { key: "inspections", name: "Underwater Inspections", tag: "Inspections" },
+  { key: "diving", name: "Commercial Diving", tag: "Diving" },
 ] as const
 
 export const NEWS_CATEGORIES = ["Press Release", "News", "Industry Insight", "Project Update"] as const
 
-export const DIVISION_LABELS = ["Construction", "Engineering", "Dredging", "Diving", "Marine Services", "Corporate"] as const
+export const DIVISION_LABELS = ["Construction", "Engineering", "Dredging", "Inspections", "Diving", "Corporate"] as const
 
 export const US_STATES = [
   "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "DC", "FL", "GA", "HI", "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD",

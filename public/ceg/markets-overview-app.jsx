@@ -14,13 +14,11 @@ const { useState: useMOMobile, useState: useMOActive } = React;
 const MARKET_PHOTOS = {
   federal: "/assets/federal-hero-bg.webp",
   transportation: "/assets/railroad-bridge-inspection.webp",
-  ports: "/assets/marine-services.webp",
+  ports: "/assets/projects/usna-farragut-field-seawall-qaqc.webp",
   water: "/assets/water-tank-repair.webp",
   dams: "/assets/federal-project-dam.webp",
   "energy-industrial": "/assets/cable-relocation.webp",
 };
-
-const projectsLink = (name) => `/projects/featured-work#market=${encodeURIComponent(name)}`;
 
 const MARKET_COPY = {
   federal: {
@@ -29,35 +27,35 @@ const MARKET_COPY = {
   },
   transportation: {
     body: "We help transportation agencies, rail operators, and their contractors inspect, maintain, and rehabilitate infrastructure over and adjacent to water. Our services include underwater inspections, substructure repairs, scour protection, and marine access support for work beneath bridges and along transportation corridors.",
-    cta: { label: "View Bridges & Transportation projects", href: projectsLink("Bridges & Transportation") },
+    cta: { label: "View our projects", href: "/projects/featured-work" },
   },
   ports: {
     body: "We support port authorities, municipalities, terminal operators, and waterfront owners with construction, rehabilitation, dredging, and inspection services. Typical work includes piers, wharves, bulkheads, seawalls, mooring structures, and waterfront access improvements, coordinated around facility operations and marine traffic.",
-    cta: { label: "View Ports, Harbors & Waterfronts projects", href: projectsLink("Ports, Harbors & Waterfronts") },
+    cta: { label: "View our projects", href: "/projects/featured-work" },
   },
   water: {
     body: "We help utilities and municipalities inspect, repair, and maintain infrastructure that collects, stores, treats, and conveys water. Our capabilities support intakes, outfalls, tanks, reservoirs, gates, and submerged piping through commercial diving, sediment removal, structural repairs, and engineering assessments.",
-    cta: { label: "View Water & Wastewater projects", href: projectsLink("Water & Wastewater") },
+    cta: { label: "View our projects", href: "/projects/featured-work" },
   },
   dams: {
     body: "We support dam owners, water authorities, and public agencies with inspection, rehabilitation, and sediment management. Services include underwater assessments, concrete repairs, gate replacement, scour protection, and dredging to help maintain water-control structures and associated waterways.",
-    cta: { label: "View Dams & Water Resources projects", href: projectsLink("Dams & Water Resources") },
+    cta: { label: "View our projects", href: "/projects/featured-work" },
   },
   "energy-industrial": {
     body: "We serve energy producers and industrial facility owners with inspection, maintenance, and construction support for marine and submerged infrastructure. Our work addresses cooling-water intakes, discharge structures, waterfront foundations, and corrosion protection, with execution planned around operating requirements and outage schedules.",
-    cta: { label: "View Energy & Industrial projects", href: projectsLink("Energy & Industrial") },
+    cta: { label: "View our projects", href: "/projects/featured-work" },
   },
 };
 
 const MARKETS_INTRO = [
   "Coastal Engineering Group serves the agencies, owners, and contractors responsible for the infrastructure that connects communities, supports commerce, and manages essential water and energy resources.",
-  "We combine marine construction, engineering and inspection, dredging, commercial diving, and marine support to address challenging conditions above and below the waterline. From bridges and dams to ports and treatment facilities, we help clients assess conditions, execute repairs, and build lasting improvements, with safety and accountability guiding every project.",
+  "We combine marine construction, marine engineering, dredging, underwater inspections, and commercial diving to address challenging conditions above and below the waterline. From bridges and dams to ports and treatment facilities, we help clients assess conditions, execute repairs, and build lasting improvements, with safety and accountability guiding every project.",
   "We work with federal, state, and local agencies, public authorities, private owners, and prime contractors, with the ability to mobilize throughout the United States.",
 ];
 
 function MarketsOverviewHero() {
   return (
-    <section className="prj-archive-hero">
+    <section className="prj-archive-hero has-map">
       <div className="ceg-container">
         <div className="prj-archive-hero-inner">
           <h1 className="prj-archive-h1">Markets We Serve.</h1>
@@ -65,6 +63,7 @@ function MarketsOverviewHero() {
             <p key={i} className="prj-archive-lede">{p}</p>
           ))}
         </div>
+        <img className="prj-hero-map" src="/assets/service-area-map-dark.svg" alt="Map of Coastal's East Coast service area, with corporate headquarters in Greenwood Lake, NY and the Florida facility in Jacksonville" />
       </div>
     </section>
   );

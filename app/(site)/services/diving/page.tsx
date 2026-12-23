@@ -13,7 +13,7 @@ export default function CommercialDivingPage() {
       {jsonLd && (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       )}
-      <CegPage app="diving-app" label="Commercial Diving page" />
+      <CegPage app="service-app" label="Service page" serviceKey={SERVICE_KEY} />
     </>
   )
 }

@@ -25,7 +25,6 @@ export const PageText = z.object({
   careers: z.object({
     pitch: s(120),
     lede: s(900),
-    benefits: z.array(z.object({ h: s(60), v: s(300) })).max(8),
   }),
   hours: s(80),
 })
@@ -37,7 +36,7 @@ export const PAGE_TEXT_DEFAULTS: PageText = {
     heroLine2: "Engineered, Built, and Maintained.",
     heroEmphasis: "Engineered",
     heroLede:
-      "Coastal Engineering Group self-performs marine construction, dredging, commercial diving, underwater inspection, and waterfront engineering throughout the Eastern United States.",
+      "Coastal Engineering Group self-performs Commercial Diving, Dredging, Marine Construction, Marine Engineering, Salvage, Underwater Inspections, Waterfront Engineering, and all facets of Marine Services throughout the United States.",
     heroButton: "Learn More",
     introHeading: "One Team Above and Below the Waterline.",
     introParagraphs: [
@@ -63,12 +62,6 @@ export const PAGE_TEXT_DEFAULTS: PageText = {
   careers: {
     pitch: "Build Your Career on the Water",
     lede: "Coastal Engineering Group is building a team for complex marine infrastructure work throughout the Eastern United States. We are looking for engineers, project managers, commercial divers, dredging professionals, operators, field leaders, and shared-services professionals who want meaningful responsibility and the opportunity to grow with the company.",
-    benefits: [
-      { h: "Health & wellness", v: "Medical, dental, vision · 100% employer-paid options for divers and field crew." },
-      { h: "Financial", v: "401(k) with company match · paid life and disability insurance." },
-      { h: "Time off", v: "Generous PTO scaling with tenure · paid holidays · per-diem on travel." },
-      { h: "Development", v: "ADCI dive certifications · OSHA training paid · tuition support." },
-    ],
   },
   hours: "Mon–Fri  7:00–17:00 ET",
 }

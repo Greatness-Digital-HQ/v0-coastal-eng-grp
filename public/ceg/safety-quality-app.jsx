@@ -139,6 +139,28 @@ function SQPhilosophy() {
   );
 }
 
+// ─── ADCI registration and OSHA diving standard ───────────────────────────────
+function SQStandards() {
+  return (
+    <section className="sq-section sq-standards">
+      <div className="ceg-container sq-standards-inner">
+        <a href="https://www.adc-int.org" target="_blank" rel="noopener noreferrer" className="sq-adci">
+          <img src="/assets/adci-logo.png" alt="Association of Diving Contractors International" width="130" height="173" loading="lazy" />
+        </a>
+        <div>
+          <h2 className="sq-h2 sq-dark">ADCI Registered. OSHA Compliant.</h2>
+          <p className="sq-body-copy">
+            Coastal is registered with the Association of Diving Contractors International (ADCI), and our diving operations are planned around the ADCI consensus standards for commercial diving and underwater operations.
+          </p>
+          <p className="sq-body-copy">
+            Every dive is performed under OSHA's commercial diving regulation, <a href="https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910SubpartT" target="_blank" rel="noopener noreferrer">29 CFR 1910 Subpart T</a>, which covers team qualifications, safe practices, dive procedures, equipment, and recordkeeping.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 // ─── CTA ──────────────────────────────────────────────────────────────────────
 function SQCTA() {
   return (
@@ -179,6 +201,7 @@ function SafetyQualityApp() {
       <main>
         <SQHero />
         <SQStatsBar />
+        <SQStandards />
         <SQPhilosophy />
         <SQCTA />
       </main>

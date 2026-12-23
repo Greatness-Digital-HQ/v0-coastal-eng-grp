@@ -14,7 +14,7 @@ export const PAGE_GROUPS: { title: string; pages: SitePage[] }[] = [
       { name: "About", path: "/about", feeds: ["text"], note: "Certifications and clients come from Page text." },
       { name: "Leadership", path: "/leadership", feeds: ["leadership"] },
       { name: "Safety & Quality", path: "/safety-quality", feeds: [] },
-      { name: "Careers", path: "/careers", feeds: ["text", "careers"], note: "Apply buttons open your Paylocity job board." },
+      { name: "Careers", path: "/careers", feeds: ["text", "careers"], note: "Each position links to its own job posting." },
       { name: "Contact", path: "/contact", feeds: ["settings", "inquiries"], note: "The form's messages arrive in Inquiries." },
     ],
   },
@@ -23,10 +23,10 @@ export const PAGE_GROUPS: { title: string; pages: SitePage[] }[] = [
     pages: [
       { name: "All services", path: "/services", feeds: [] },
       { name: "Marine Construction", path: "/services/construction", feeds: ["projects"] },
-      { name: "Marine Engineering & Inspection", path: "/services/engineering", feeds: ["projects"] },
+      { name: "Marine Engineering", path: "/services/engineering", feeds: ["projects"] },
       { name: "Dredging", path: "/services/dredging", feeds: ["projects"] },
-      { name: "Commercial Diving & Underwater Construction", path: "/services/diving", feeds: ["projects"] },
-      { name: "Fleet & Marine Support", path: "/services/marine-services", feeds: ["projects"] },
+      { name: "Underwater Inspections", path: "/services/inspections", feeds: ["projects"] },
+      { name: "Commercial Diving", path: "/services/diving", feeds: ["projects"] },
     ],
   },
   {
@@ -39,7 +39,7 @@ export const PAGE_GROUPS: { title: string; pages: SitePage[] }[] = [
   {
     title: "Portfolio and newsroom",
     pages: [
-      { name: "Projects", path: "/projects/featured-work", feeds: ["projects"], note: "Filtered by the market and services set on each project." },
+      { name: "Projects", path: "/projects/featured-work", feeds: ["projects"], note: "Filtered by the services set on each project." },
       { name: "News & Insights", path: "/insights/news", feeds: ["news"] },
     ],
   },

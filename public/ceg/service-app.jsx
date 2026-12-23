@@ -39,7 +39,7 @@ const ICON = {
 const SERVICE_PAGES = {
   construction: {
     page: "construction",
-    heroImg: "/assets/marine-construction.webp",
+    heroImg: "/assets/marine-engineering.webp",
     h1: "Marine Construction",
     lede: [
       "Coastal Engineering Group builds, rehabilitates, and repairs marine infrastructure above and below the waterline. We combine construction expertise, commercial diving, and engineering support to solve challenging access, structural, and underwater conditions, with safety and accountability guiding every phase.",
@@ -57,38 +57,34 @@ const SERVICE_PAGES = {
       { title: "Dam, Gate & Lock Rehabilitation", desc: "Water-control & navigation structures", icon: ICON.beaker, tooltip: "Rehabilitation and repair of dam components, gates, locks, and associated structures, including gate replacement, concrete repairs, and underwater construction support." },
       { title: "Marine Demolition & Emergency Repairs", desc: "Removal, recovery, & emergency response", icon: ICON.bolt, tooltip: "Controlled removal of deteriorated marine structures, debris removal, salvage support, and emergency stabilization and repairs to damaged waterfront infrastructure." },
     ],
-    projectSlugs: ["mayport-naval-station-wharf-repair", "port-newark-container-terminal", "greenwood-lake-dam-rehabilitation"],
     projectsHead: { h2: "Sample of Marine Construction Projects" },
   },
 
   engineering: {
     page: "engineering",
-    heroImg: "/assets/marine-engineering.webp",
-    h1: "Marine Engineering & Inspection",
+    heroImg: "/assets/marine-engineering-field.webp",
+    heroPos: "center 80%",
+    h1: "Marine Engineering",
     lede: [
-      "Coastal Engineering Group provides engineering, inspection, and construction support for bridges, dams, waterfront structures, and submerged infrastructure. We help clients understand existing conditions, prioritize repairs, and develop practical solutions that account for access, equipment, sequencing, and constructability.",
+      "Coastal Engineering Group provides marine and waterfront engineering and construction support for bridges, dams, waterfront structures, and submerged infrastructure. We help clients understand existing conditions, prioritize repairs, and develop practical solutions that account for access, equipment, sequencing, and constructability.",
       "Our engineers work closely with inspection and construction teams to connect field findings with clear recommendations and actionable plans. We serve federal, state, and local agencies, infrastructure owners, and prime contractors, with the ability to mobilize throughout the United States. Safety, technical rigor, and clear documentation guide every assignment.",
     ],
-    servicesHead: { h2: "Marine Engineering & Inspection Capabilities", sub: "From condition assessments and repair design to construction engineering and quality oversight, we help clients make informed decisions throughout the life of their infrastructure." },
+    servicesHead: { h2: "Marine Engineering Capabilities", sub: "From condition assessments and repair design to construction engineering and quality oversight, we help clients make informed decisions throughout the life of their infrastructure." },
     services: [
       { title: "Waterfront Structural Engineering", desc: "Structural evaluation & rehabilitation design", icon: ICON.doc, tooltip: "Engineering evaluation and rehabilitation design for piers, wharves, bulkheads, seawalls, and associated waterfront structures, informed by existing conditions and practical construction requirements." },
-      { title: "Underwater Inspection & Assessment", desc: "Document conditions below the waterline", icon: ICON.map, tooltip: "PE Diver-led inspection of submerged structures to document deterioration, damage, and scour. Findings support condition assessments, maintenance planning, and repair recommendations." },
-      { title: "Bridge, Dam & Utility Inspections", desc: "Assess critical infrastructure components", icon: ICON.grid, tooltip: "Targeted inspections of bridge substructures, dams, gates, intakes, and outfalls, with documentation tailored to the structure, owner requirements, and inspection objectives." },
       { title: "Repair Design & Documentation", desc: "Turn findings into construction-ready plans & specs", icon: ICON.wrench, tooltip: "Development of repair details, drawings, specifications, quantities, and cost estimates to help owners define the work, procure contractors, and plan rehabilitation." },
       { title: "Construction Engineering", desc: "Engineering for safe, practical execution", icon: ICON.shield, tooltip: "Engineering support that connects design requirements with field execution. We evaluate constructability, construction sequencing, material selections, and proposed field changes to help resolve technical challenges and keep projects moving safely and efficiently." },
       { title: "Access, Rigging & Lift Planning", desc: "Plan challenging construction activities", icon: ICON.anchor, tooltip: "Engineering support for marine access, rigging arrangements, lifting operations, and installation procedures, accounting for equipment capabilities, structural demands, and site constraints." },
       { title: "Construction Management & QA/QC", desc: "Field observation, documentation & QA/QC", icon: ICON.layers, tooltip: "Construction oversight, quality assurance and quality control support, submittal review, and field reporting to help verify conformance with project requirements, including USACE construction quality management support." },
-      { title: "Hydrographic Surveying & Sonar Imaging", desc: "Map underwater conditions & features", icon: ICON.beaker, tooltip: "Hydrographic surveys and sonar imaging to document water depths, bottom conditions, and submerged features. We use these findings to support inspections, dredging plans, repair design, and construction verification, coordinating with specialty survey providers as needed." },
       { title: "Bid & Preconstruction Support", desc: "Define scope, quantities & execution risks", icon: ICON.bolt, tooltip: "Constructability reviews, quantity development, scope clarification, and technical support to help owners and contractors evaluate requirements, identify risks, and prepare informed bids." },
     ],
-    projectSlugs: ["port-newark-container-terminal", "greenwood-lake-dam-rehabilitation", "delaware-river-bridge-inspection"],
-    projectsHead: { h2: "Sample of Engineering & Inspection Projects" },
+    projectsHead: { h2: "Sample of Marine Engineering Projects" },
   },
 
   // Kevin supplied no new hero, intro, or card copy for Dredging in round 1.
   dredging: {
     page: "dredging",
-    heroImg: "/assets/dredging.webp",
+    heroImg: "/assets/dredging-rowena.webp",
     h1: "Dredging",
     lede: "Coastal Engineering Group performs mechanical and hydraulic dredging for channels, basins, lagoons, waterfront facilities, waterways, and environmental applications. We plan the work around production, access, sediment characteristics, water management, dewatering, transportation, disposal, environmental controls, and the operational needs of the facility.",
     servicesHead: { h2: "Dredging Capabilities", sub: "Hover any capability to see typical scope and applications." },
@@ -104,32 +100,49 @@ const SERVICE_PAGES = {
       { title: "Survey & Quantity Tracking", desc: "Bathymetric coordination", icon: ICON.grid, tooltip: "Bathymetric survey coordination and quantity tracking, reconciling in-place volumes against paid quantities throughout the project." },
       { title: "Environmental Controls", desc: "Turbidity & containment", icon: ICON.bolt, tooltip: "Turbidity monitoring, containment, water treatment, and water-quality documentation integrated into the dredging plan as the permit requires." },
     ],
-    projectSlugs: ["freshwater-utility-cable-relocation", "greenwood-lake-dam-rehabilitation", "atlantic-shores-offshore-wind"],
     projectsHead: { h2: "Sample of Dredging Projects" },
   },
 
-  "marine-services": {
-    page: "marine-services",
-    heroImg: "/assets/marine-services.webp",
-    h1: "Fleet & Marine Support",
-    lede: [
-      "Coastal Engineering Group provides workboats, barges, floating work platforms, and marine logistics for construction, dredging, inspection, and commercial diving projects. We bring crews, equipment, and materials to the work, and coordinate the support needed to keep operations moving safely and efficiently.",
-      "We support infrastructure owners and prime contractors, with project mobilization throughout the United States. Our teams plan around site access, water depths, equipment capacity, and operating conditions to match marine resources to the demands of each project.",
-    ],
-    servicesHead: { h2: "Fleet & Marine Support Capabilities", sub: "From crew transport and floating work platforms to material handling and equipment mobilization, we provide practical support for work on and around the water." },
+  // Kevin's copy, review note #180. The capability cards were split out of the
+  // engineering and diving pages when inspections became its own service.
+  inspections: {
+    page: "inspections",
+    heroImg: "/assets/underwater-inspections.webp",
+    heroPos: "center 72%",
+    h1: "Underwater Inspections",
+    lede: "Surface-supplied commercial diving underwater inspections towards assessment, construction methods, and structural repairs. Our group provides qualified personnel, strategic planning and logistics, disciplined execution, and exemplary reporting.",
+    servicesHead: { h2: "Underwater Inspection Capabilities", sub: "Documenting conditions below the waterline to support maintenance planning, repair design, and construction." },
     services: [
-      { title: "Workboats & Crew Transport", desc: "Safe access to on-water work", icon: ICON.ship, tooltip: "Workboat support for transporting personnel, tools, and supplies between shore and marine work areas, with vessel selection and trip planning suited to site conditions." },
-      { title: "Barges & Floating Work Platforms", desc: "Equipment, materials & construction access", icon: ICON.layers, tooltip: "Barge support for staging materials, carrying equipment, and establishing floating work areas for construction, dredging, and rehabilitation projects." },
-      { title: "Marine Lifting & Material Placement", desc: "Coordinated handling over water", icon: ICON.anchor, tooltip: "Crane and rigging support for loading, unloading, and placing construction materials and equipment, coordinated around load requirements, working reach, and platform stability." },
-      { title: "Commercial Diving Support", desc: "Platforms for underwater operations", icon: ICON.shield, tooltip: "Vessel and barge support for dive teams, including staging of diving equipment, tools, and support personnel near submerged work areas." },
-      { title: "Survey, Inspection & ROV Support", desc: "Vessel support for field investigations", icon: ICON.beaker, tooltip: "Boats and working platforms for survey crews, inspectors, and remotely operated vehicle teams, with support for equipment deployment and access to inspection locations." },
-      { title: "Towing & Barge Positioning", desc: "Move and position marine equipment", icon: ICON.truck, tooltip: "Coordination of towing, barge movements, and positioning within project work areas, accounting for access, water depths, weather, and construction sequencing." },
-      { title: "Equipment Mobilization & Logistics", desc: "Coordinate delivery from yard to site", icon: ICON.grid, tooltip: "Planning and coordination of equipment transport, waterfront loading and unloading, staging, and demobilization to align marine resources with the project schedule." },
-      { title: "Emergency Marine Support", desc: "Mobilization for urgent project needs", icon: ICON.bolt, tooltip: "Coordination of available crews, vessels, and equipment to support emergency inspections, stabilization, debris removal, and repairs following infrastructure damage or unexpected site conditions." },
-      { title: "Mooring & Anchoring Support", desc: "Secure vessels & floating work platforms", icon: ICON.waves, tooltip: "Installation, adjustment, and removal of mooring lines, anchors, and spud systems to support barge and workboat operations. We plan around water depths, currents, tides, and site constraints to maintain position during construction." },
+      { title: "Underwater Inspection & Assessment", desc: "Document conditions below the waterline", icon: ICON.doc, tooltip: "PE Diver-led inspection of submerged structures to document deterioration, damage, and scour. Findings support condition assessments, maintenance planning, and repair recommendations." },
+      { title: "Bridge & Culvert Inspection", desc: "NHI/FHWA-compliant teams", icon: ICON.grid, tooltip: "In-house PE divers with NHI/FHWA bridge inspection certification. Underwater bridge and culvert inspections per NBIS standards for state DOTs and transportation authorities." },
+      { title: "Dam Inspection", desc: "Outlet works, gates & spillways", icon: ICON.layers, tooltip: "Routine, standard, and special dam inspections above and below water, evaluating structural condition, outlet works, spillways, and gate operations." },
+      { title: "Bridge, Dam & Utility Inspections", desc: "Assess critical infrastructure components", icon: ICON.structure, tooltip: "Targeted inspections of bridge substructures, dams, gates, intakes, and outfalls, with documentation tailored to the structure, owner requirements, and inspection objectives." },
+      { title: "ROV Inspection", desc: "Where divers can't go", icon: ICON.waves, tooltip: "Remotely operated vehicle inspection for areas too small, too hazardous, or otherwise inaccessible for diver entry. Imaging data supports evaluation of substructure units and confined underwater spaces." },
+      { title: "Scanning & Sonar", desc: "Structural defects, debris, obstructions", icon: ICON.map, tooltip: "Sonar and scanning services to detect debris, structural defects, scour, and underwater obstructions, with imaging documented for engineering reports and asset condition records." },
+      { title: "Hydrographic Surveying & Sonar Imaging", desc: "Map underwater conditions & features", icon: ICON.beaker, tooltip: "Hydrographic surveys and sonar imaging to document water depths, bottom conditions, and submerged features. We use these findings to support inspections, dredging plans, repair design, and construction verification, coordinating with specialty survey providers as needed." },
+      { title: "Confined Space Inspection", desc: "Outlet pipes, wet wells & tunnels", icon: ICON.shield, tooltip: "Confined space structural inspections including penetration dives, pipe crawler, and ROV services, with staff trained in confined space entry and fall arrest." },
+      { title: "Utility Locating", desc: "Submarine lines, all types", icon: ICON.bolt, tooltip: "Underwater utility locating for power, telecom, gas, sewer, and water lines using physical and tone location methods." },
     ],
-    projectSlugs: ["atlantic-shores-offshore-wind", "freshwater-utility-cable-relocation", "mayport-naval-station-wharf-repair"],
-    projectsHead: { h2: "Sample of Fleet & Marine Support Projects" },
+    projectsHead: { h2: "Sample of Underwater Inspection Projects" },
+  },
+
+  // Kevin's copy, review note #185.
+  diving: {
+    page: "diving",
+    heroImg: "/assets/commercial-diving.webp",
+    heroPos: "center 30%",
+    h1: "Commercial Diving",
+    lede: "Surface-supplied diving for all aspects of underwater operations.",
+    servicesHead: { h2: "Commercial Diving Capabilities", sub: "Explore our capabilities below for typical scopes and applications." },
+    services: [
+      { title: "Underwater Repair", desc: "Concrete, welding, structural fixes", icon: ICON.wrench, tooltip: "Underwater concrete placement, certified topside and underwater welding, pile and bulkhead repair, sluice gate work, stop log installation and removal, and trash rack repair. PE oversight on all structural repairs." },
+      { title: "Construction Support Diving", desc: "Work below the waterline", icon: ICON.structure, tooltip: "Diving in support of cofferdam installation, piling and bulkhead work, pier construction, seawall repair, dredging, and debris removal, with real-time engineering oversight." },
+      { title: "Confined Space Diving", desc: "OSHA CFR 1910.146 compliant", icon: ICON.shield, tooltip: "Penetration dives and repairs in confined spaces. Staff are trained in confined space entry and fall arrest, in compliance with OSHA 29 CFR 1910.146. Active facilities can remain in service during operations." },
+      { title: "Hazmat Diving", desc: "Contaminated water certified", icon: ICON.bolt, tooltip: "Certified dive operations in adverse conditions including contaminated water and hazardous material environments. Teams equipped and trained for high-risk underwater work where standard dive protocols are insufficient." },
+      { title: "Water Tank Services", desc: "Inspection, repair, sediment removal", icon: ICON.beaker, tooltip: "Potable water tank inspection, repair, and sediment removal with zero service interruption. All operations comply with AWWA and potable water safety standards." },
+      { title: "Aquarium & Sensitive Environments", desc: "Zero environmental impact", icon: ICON.waves, tooltip: "Specialized repair techniques for active aquatic exhibits, theme parks, and sensitive marine environments. Facilities remain open to the public during operations." },
+    ],
+    projectsHead: { h2: "Sample of Commercial Diving Projects" },
   },
 };
 
@@ -172,7 +185,7 @@ function SvcCard({ svc }) {
 function SvcHero({ d }) {
   return (
     <section className="div-hero svc-hero">
-      <div className="svc-hero-photo" aria-hidden="true" style={{ backgroundImage: `url('${d.heroImg}')` }} />
+      <div className="svc-hero-photo" aria-hidden="true" style={{ backgroundImage: `url('${d.heroImg}')`, ...(d.heroPos && { backgroundPosition: d.heroPos, backgroundAttachment: "scroll" }) }} />
       <div className="ceg-container">
         <div className="div-hero-inner">
           <h1 className="div-hero-h1">{d.h1}</h1>
@@ -203,15 +216,13 @@ function SvcServices({ head, services }) {
   );
 }
 
-// Photo-only version of the old project-card grid — per Kevin's ask, applied
-// sitewide alongside the homepage gallery: real photos instead of cards with
-// project titles/blurbs, ending in a button to the real projects page. Still
-// pulls from shared PROJECTS data (via slugs) so every photo is a genuine
-// project; keeps the same faded background photo as before.
-function SvcProjects({ head, slugs, photo, serviceKey }) {
+// This service's own projects, from the shared project list.
+function SvcProjects({ head, photo, serviceKey }) {
   const all = (window.CEG_DATA && window.CEG_DATA.PROJECTS) || [];
-  const projects = slugs.map((s) => all.find((p) => p.slug === s)).filter(Boolean);
-  if (!projects.length) return null;
+  const mine = all.filter((p) => (p.services || []).includes(serviceKey));
+  if (!mine.length) return null;
+  // Projects led by this service come first.
+  const projects = [...mine.filter((p) => p.services[0] === serviceKey), ...mine.filter((p) => p.services[0] !== serviceKey)].slice(0, 9);
   return (
     <section id="projects" className="fed-section div-projects">
       {photo && <div className="svc-projects-photo" aria-hidden="true" style={{ backgroundImage: `url('${photo}')` }} />}
@@ -219,13 +230,7 @@ function SvcProjects({ head, slugs, photo, serviceKey }) {
         <div className="fed-section-head">
           <h2 className="fed-h2 fed-light">{head.h2}</h2>
         </div>
-        <div className="svc-project-photos">
-          {projects.map((p) => (
-            <div key={p.slug} className="svc-project-photo">
-              <img src={p.image} alt={p.title} loading="lazy" />
-            </div>
-          ))}
-        </div>
+        <window.ProjectCarousel projects={projects} label={head.h2} dark />
         <div style={{ textAlign: "center", marginTop: 40 }}>
           <a href={`/projects/featured-work#service=${serviceKey}`} className="fed-btn fed-btn-primary">View All Projects →</a>
         </div>
@@ -273,7 +278,7 @@ function ServiceApp() {
       <main>
         <SvcHero d={d} />
         <SvcServices head={d.servicesHead} services={d.services} />
-        <SvcProjects head={d.projectsHead} slugs={d.projectSlugs} photo={d.heroImg} serviceKey={key} />
+        <SvcProjects head={d.projectsHead} photo={d.heroImg} serviceKey={key} />
       </main>
       <window.Footer theme={theme} data={data} />
       <window.MobileMenu open={mobileOpen} onClose={() => setMobileOpen(false)} data={data} />

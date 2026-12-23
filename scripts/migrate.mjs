@@ -1,7 +1,7 @@
 // Brings the database up to date: applies drizzle/ migrations, adds the owners
 // named in OWNER_EMAILS (and gives any of them without a password the one in
 // ADMIN_INITIAL_PASSWORD, if set), and on a brand-new database imports the content that
-// used to be hard-coded in public/ceg (8 projects, 6 articles, open roles,
+// used to be hard-coded in public/ceg (projects, 6 articles, open roles,
 // Kevin's leadership card, contact details).
 //
 //   node scripts/migrate.mjs     (also run by vercel.json before next build)
@@ -37,6 +37,7 @@ try {
   await migrate(drizzle(pool), { migrationsFolder: path.join(ROOT, "drizzle") })
   await addOwners()
   await seedOnce()
+  await december2026()
   await syncLibrary()
   console.log(`migrate: up to date (${new URL(url).host})`)
 } finally {
@@ -142,12 +143,12 @@ async function seedOnce() {
     for (const [i, p] of CEG_DATA.PROJECTS.entries()) {
       await client.query(
         `insert into projects (slug, title, client, market, services, state, year, blurb, image, scope, scope_stats,
-           challenge, approach, outcome, status, sort_order, needs_review, updated_by)
-         values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,'published',$15,true,'import')
+           challenge, approach, outcome, status, sort_order, needs_review, updated_by, image_alt)
+         values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,'published',$15,true,'import',$16)
          on conflict (slug) do nothing`,
         [p.slug, p.title, p.client ?? "", marketKey[p.market] ?? p.market, p.services ?? [], p.state ?? "", p.year ?? "",
           p.blurb ?? "", p.image ?? "", p.scope ?? [], JSON.stringify(p.scopeStats ?? []), p.challenge ?? "", p.approach ?? "",
-          p.outcome ?? "", (i + 1) * 10],
+          p.outcome ?? "", (i + 1) * 10, p.imageAlt ?? ""],
       )
     }
     for (const a of CEG_NEWS) {
@@ -160,9 +161,9 @@ async function seedOnce() {
     }
     for (const [i, r] of CEG_DATA.CAREERS.openRoles.entries()) {
       await client.query(
-        `insert into job_openings (title, division, location, type, status, sort_order, updated_by)
-         values ($1,$2,$3,$4,'published',$5,'import')`,
-        [r.title, r.division ?? "", r.location ?? "", r.type ?? "Full-time", (i + 1) * 10],
+        `insert into job_openings (title, division, location, type, url, description, status, sort_order, updated_by)
+         values ($1,$2,$3,$4,$5,$6,'published',$7,'import')`,
+        [r.title, r.division ?? "", r.location ?? "", r.type ?? "", r.url ?? "", r.description ?? "", (i + 1) * 10],
       )
     }
     for (const [i, l] of loadLeadership().leaders.entries()) {
@@ -178,9 +179,73 @@ async function seedOnce() {
       `insert into settings (key, value, updated_by) values ('contact', $1, 'import') on conflict (key) do nothing`,
       [JSON.stringify(contact)],
     )
-    await client.query(`insert into settings (key, value) values ('seeded_at', $1)`, [JSON.stringify(new Date().toISOString())])
+    await client.query(`insert into settings (key, value) values ('seeded_at', $1), ('content_2026_12', $1)`, [JSON.stringify(new Date().toISOString())])
     await client.query("commit")
     console.log(`migrate: imported ${CEG_DATA.PROJECTS.length} projects, ${CEG_NEWS.length} articles, ${CEG_DATA.CAREERS.openRoles.length} roles`)
+  } catch (e) {
+    await client.query("rollback")
+    throw e
+  } finally {
+    client.release()
+  }
+}
+
+// The December 2026 review round, applied once to the live database when the
+// new pages go live: the real projects and job openings replace the prototype
+// ones, three leaders are added, and the Florida location is renamed. Nothing
+// is deleted: replaced rows become drafts, and only rows nobody has edited in
+// the dashboard are touched. Production only, because preview deployments may
+// share the live database.
+async function december2026() {
+  if (process.env.VERCEL_ENV !== "production") return
+  const client = await pool.connect()
+  try {
+    await client.query("begin")
+    // Claiming the key first makes two deployments at once run it only once.
+    const claim = await client.query(
+      "insert into settings (key, value) values ('content_2026_12', $1) on conflict (key) do nothing",
+      [JSON.stringify(new Date().toISOString())],
+    )
+    if (!claim.rowCount) return void (await client.query("rollback"))
+
+    const { CEG_DATA } = loadSiteData("data.jsx")
+    const marketKey = Object.fromEntries(CEG_DATA.MARKETS.map((m) => [m.name, m.key]))
+    const by = "december-2026"
+
+    for (const table of ["projects", "job_openings"]) {
+      const r = await client.query(
+        `update ${table} set status = 'draft', sort_order = sort_order + 1000, updated_at = now(), updated_by = $1 where updated_by = 'import' and status = 'published'`,
+        [by],
+      )
+      console.log(`migrate: ${r.rowCount} prototype ${table} unpublished`)
+    }
+    for (const [i, p] of CEG_DATA.PROJECTS.entries()) {
+      await client.query(
+        `insert into projects (slug, title, client, market, services, state, year, blurb, image, image_alt, status, sort_order, needs_review, updated_by)
+         values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,'published',$11,true,$12)
+         on conflict (slug) do nothing`,
+        [p.slug, p.title, p.client, marketKey[p.market] ?? p.market, p.services, p.state, p.year, p.blurb, p.image, p.imageAlt, (i + 1) * 10, by],
+      )
+    }
+    for (const [i, r] of CEG_DATA.CAREERS.openRoles.entries()) {
+      await client.query(
+        `insert into job_openings (title, division, location, type, url, description, status, sort_order, updated_by)
+         values ($1,$2,$3,$4,$5,$6,'published',$7,$8)`,
+        [r.title, r.division, r.location, r.type, r.url, r.description, (i + 1) * 10, by],
+      )
+    }
+    for (const [i, l] of loadLeadership().leaders.entries()) {
+      await client.query(
+        `insert into leaders (name, title, bio, responsibility, image, status, sort_order, updated_by)
+         select $1,$2,$3,$4,$5,'published',$6,$7 where not exists (select 1 from leaders where lower(name) = lower($1::text))`,
+        [l.name, l.title, l.bio, l.responsibility, l.image ?? "", (i + 1) * 10, by],
+      )
+    }
+    await client.query(
+      `update settings set value = replace(value::text, 'Florida Office & Yard', 'Northern Florida Facility')::jsonb where key = 'contact'`,
+    )
+    await client.query("commit")
+    console.log(`migrate: December 2026 content applied (${CEG_DATA.PROJECTS.length} projects, ${CEG_DATA.CAREERS.openRoles.length} roles)`)
   } catch (e) {
     await client.query("rollback")
     throw e

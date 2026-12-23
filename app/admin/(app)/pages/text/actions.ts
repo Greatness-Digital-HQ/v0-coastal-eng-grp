@@ -23,7 +23,6 @@ export async function savePageText(raw: PageText): Promise<{ ok: true } | { ok: 
     stats: t.stats.filter((x) => x.value || x.label),
     certs: t.certs.filter((x) => x.abbr || x.full),
     clients: t.clients.filter(Boolean),
-    careers: { ...t.careers, benefits: t.careers.benefits.filter((b) => b.h || b.v) },
   }
   if (!clean.home.heroLine1 && !clean.home.heroLine2) return { ok: false, error: "The homepage headline can't be empty." }
 

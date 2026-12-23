@@ -35,13 +35,13 @@ export const SERVICE_SEO: Record<string, ServiceSeo> = {
   },
   engineering: {
     slug: "engineering",
-    name: "Marine Engineering & Inspection",
-    serviceType: "Marine Engineering and Underwater Inspection",
-    metaTitle: "Marine Engineering & Underwater Inspection | Coastal Engineering Group",
+    name: "Marine Engineering",
+    serviceType: "Marine Engineering",
+    metaTitle: "Marine & Waterfront Engineering | Coastal Engineering Group",
     metaDescription:
-      "Waterfront engineering, underwater and structural inspection, condition assessment, repair design, construction engineering and QA/QC support.",
+      "Waterfront engineering, structural evaluation, repair design, construction engineering, lift planning and QA/QC support for marine infrastructure.",
     schemaDescription:
-      "Structural evaluation and rehabilitation design, underwater inspection and assessment, bridge, dam and utility inspections, repair design and documentation, construction engineering, access, rigging and lift planning, field observation and QA/QC including USACE construction quality management support, bid and preconstruction support, and hydrographic surveying and sonar imaging throughout the United States.",
+      "Structural evaluation and rehabilitation design, repair design and documentation, construction engineering, access, rigging and lift planning, field observation and QA/QC including USACE construction quality management support, and bid and preconstruction support throughout the United States.",
   },
   dredging: {
     slug: "dredging",
@@ -53,25 +53,25 @@ export const SERVICE_SEO: Record<string, ServiceSeo> = {
     schemaDescription:
       "Mechanical and hydraulic dredging for channels, basins, lagoons, waterfront facilities and environmental applications — maintenance and capital dredging, environmental and residuals dredging, sediment handling, separation and dewatering, barge, truck, pipeline and disposal coordination, debris and obstruction removal, bathymetric survey coordination and quantity tracking, and turbidity, containment and water-treatment controls throughout the Eastern United States.",
   },
-  "marine-services": {
-    slug: "marine-services",
-    name: "Fleet & Marine Support",
-    serviceType: "Fleet and Marine Support",
-    metaTitle: "Fleet & Marine Support | Workboats, Barges & Equipment | Coastal",
+  inspections: {
+    slug: "inspections",
+    name: "Underwater Inspections",
+    serviceType: "Underwater Inspection",
+    metaTitle: "Underwater Inspections | Bridges, Dams & Waterfront | Coastal",
     metaDescription:
-      "Workboats, barges, cranes, marine logistics, crew support, equipment mobilization and specialty support for waterfront construction and diving projects.",
+      "Underwater inspections of bridges, dams, piers, outfalls and utilities by PE divers and ADCI-certified teams, with ROV, sonar and detailed reporting.",
     schemaDescription:
-      "Workboats, barges, floating work platforms and marine logistics for construction, dredging, inspection and commercial diving — workboats and crew transport, barges and floating work platforms, marine lifting and material placement, commercial diving support, survey, inspection and ROV support, towing and barge positioning, equipment mobilization and logistics, emergency marine support, and mooring and anchoring support throughout the United States.",
+      "Underwater inspection and condition assessment of bridges, culverts, dams, piers, seawalls, intakes and outfalls by PE-led dive teams, with ROV inspection, scanning and sonar, hydrographic surveying, confined space inspection, utility locating and detailed reporting throughout the United States.",
   },
   diving: {
     slug: "diving",
-    name: "Commercial Diving & Underwater Construction",
-    serviceType: "Commercial Diving and Underwater Construction",
-    metaTitle: "Commercial Diving & Underwater Construction | Coastal Engineering",
+    name: "Commercial Diving",
+    serviceType: "Commercial Diving",
+    metaTitle: "Commercial Diving Contractor | Coastal Engineering Group",
     metaDescription:
-      "Surface-supplied commercial diving for underwater construction, inspection, repair, welding, concrete work, NDT support, dams, intakes and outfalls.",
+      "Surface-supplied commercial diving for all aspects of underwater operations: construction, repair, welding, confined space, hazmat and water tank work.",
     schemaDescription:
-      "Surface-supplied commercial diving for underwater construction and structural repair, underwater inspection and condition documentation, welding, burning, cutting, drilling and installation, concrete placement, formwork, pile repair and jacket installation, dam, lock, gate, bulkhead, intake, outfall and pipeline work, NDT and ultrasonic thickness support, and debris removal, salvage and emergency response throughout the Eastern United States.",
+      "Surface-supplied commercial diving for all aspects of underwater operations, including underwater construction and repair, welding and concrete placement, confined space and hazmat diving, water tank services and work in sensitive environments throughout the United States.",
   },
 }
 

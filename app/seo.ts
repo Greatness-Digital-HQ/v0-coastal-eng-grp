@@ -18,7 +18,7 @@ export const PAGE_SEO = {
   home: {
     title: "Coastal Engineering Group | Marine Construction, Dredging & Engineering",
     description:
-      "Marine construction, dredging, commercial diving, underwater inspection and waterfront engineering throughout the Eastern United States.",
+      "Commercial diving, dredging, marine construction, marine engineering, salvage and underwater inspections throughout the United States.",
     path: "/",
   },
   about: {
@@ -36,7 +36,7 @@ export const PAGE_SEO = {
   services: {
     title: "Marine Construction, Engineering, Dredging & Diving Services | Coastal",
     description:
-      "Marine construction, engineering and inspection, dredging, commercial diving and underwater construction, and fleet and marine support — five self-performed divisions, one accountable team.",
+      "Marine construction, marine engineering, dredging, underwater inspections and commercial diving: five self-performed services, one accountable team.",
     path: "/services",
   },
   markets: {
@@ -66,7 +66,7 @@ export const PAGE_SEO = {
   careers: {
     title: "Marine Construction, Engineering & Diving Careers | Coastal",
     description:
-      "Explore careers in marine construction, engineering, dredging, commercial diving, project management and shared services with Coastal Engineering Group.",
+      "Current openings for commercial divers, dive supervisors, engineers, estimators and project managers at Coastal Engineering Group.",
     path: "/careers",
   },
   news: {

@@ -32,10 +32,13 @@ function RoleFields({ r }: { r?: JobOpening }) {
       </select>
       <input name="location" maxLength={80} defaultValue={r?.location} placeholder="Location" aria-label="Location" className={input} />
       <select name="type" defaultValue={r?.type ?? "Full-time"} aria-label="Type" className={input}>
+        <option value="">Not listed</option>
         {[...new Set([...TYPES, ...(r?.type ? [r.type] : [])])].map((t) => (
           <option key={t}>{t}</option>
         ))}
       </select>
+      <input name="url" type="url" maxLength={500} defaultValue={r?.url} placeholder="Link to this job's posting (https://…)" aria-label="Link to this job's posting" className={cn(input, "sm:col-span-full")} />
+      <textarea name="description" rows={2} maxLength={600} defaultValue={r?.description} placeholder="Short description (optional)" aria-label="Short description" className={cn(controlCls, "w-full py-2 sm:col-span-full")} />
     </>
   )
 }
@@ -48,18 +51,18 @@ export default async function CareersPage() {
     <>
       <PageHeader
         title="Careers"
-        description="The Open Roles list on /careers. Each role's Apply button opens your Paylocity job board."
+        description="The open positions on /careers. Each one links to its own job posting; without a link it opens the full job board."
         actions={<ViewLink href="/careers" label="View page" />}
       />
       <Panel title="Add an open role" className="mb-6">
-        <form action={addRole} className="grid gap-3 sm:grid-cols-[2fr_1fr_1fr_1fr_auto]">
+        <form action={addRole} className="grid gap-3 sm:grid-cols-[2fr_1fr_1fr_1fr]">
           <RoleFields />
-          <Button type="submit">Add role</Button>
+          <Button type="submit" className="justify-self-start">Add role</Button>
         </form>
       </Panel>
 
       {roles.length === 0 ? (
-        <Empty>No open roles. The Careers page shows only the general “send us your résumé” line.</Empty>
+        <Empty>No open roles. The Careers page says there are no open positions right now.</Empty>
       ) : (
         <SortableList
           entity="job"
@@ -85,10 +88,10 @@ export default async function CareersPage() {
                     </form>
                   ))}
                 </div>
-                <form key={r.updatedAt.toISOString()} action={updateRole} className="grid min-w-0 flex-1 gap-3 sm:grid-cols-[2fr_1fr_1fr_1fr_auto]">
+                <form key={r.updatedAt.toISOString()} action={updateRole} className="grid min-w-0 flex-1 gap-3 sm:grid-cols-[2fr_1fr_1fr_1fr]">
                   <input type="hidden" name="id" value={r.id} />
                   <RoleFields r={r} />
-                  <Button type="submit" variant="outline">
+                  <Button type="submit" variant="outline" className="justify-self-start">
                     Save
                   </Button>
                 </form>

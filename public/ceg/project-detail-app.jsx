@@ -6,7 +6,7 @@ const FALLBACK_IMGS = {
   Diving: "/assets/commercial-diving.webp",
   Engineering: "/assets/marine-engineering.webp",
   Construction: "/assets/marine-construction.webp",
-  "Marine Services": "/assets/marine-services.webp",
+  Inspections: "/assets/underwater-inspections.webp",
   Dredging: "/assets/dredging.webp",
 };
 
@@ -18,6 +18,10 @@ function marketColor(name) {
 
 function imgFor(p) {
   return p.image || FALLBACK_IMGS[p.tag] || "/assets/commercial-diving.webp";
+}
+
+function serviceNames(p) {
+  return window.CEG_DATA.DIVISIONS.filter((d) => (p.services || []).includes(d.key)).map((d) => d.name).join(", ");
 }
 
 // ─── Not-found fallback ───────────────────────────────────────────────────────
@@ -42,15 +46,16 @@ function DetailHero({ project }) {
       <div className="ceg-container prj-detail-hero-inner">
         <div className="prj-detail-hero-badges">
           <span className="prj-detail-market" style={{ background: mc.bg, color: mc.text }}>{project.market}</span>
-          <span className="prj-detail-tag">{project.tag}</span>
+          {project.tag && <span className="prj-detail-tag">{project.tag}</span>}
         </div>
         <h1 className="prj-detail-h1">{project.title}</h1>
         <div className="prj-detail-meta-row">
-          <span>{project.client}</span>
-          <span className="prj-detail-dot">·</span>
-          <span>{project.state}</span>
-          <span className="prj-detail-dot">·</span>
-          <span>{project.year}</span>
+          {window.projectMeta(project).map((v, i) => (
+            <React.Fragment key={i}>
+              {i > 0 && <span className="prj-detail-dot">·</span>}
+              <span>{v}</span>
+            </React.Fragment>
+          ))}
         </div>
       </div>
     </section>
@@ -59,7 +64,7 @@ function DetailHero({ project }) {
 
 // ─── Scope stats band ─────────────────────────────────────────────────────────
 function DetailStatBand({ project }) {
-  if (!project.scopeStats) return null;
+  if (!project.scopeStats || !project.scopeStats.length) return null;
   return (
     <div className="prj-detail-stat-band">
       <div className="ceg-container prj-detail-stat-inner">
@@ -86,7 +91,7 @@ function DetailContent({ project }) {
         {/* Main column */}
         <div className="prj-detail-main">
           <div className="prj-detail-section">
-            <div className="ceg-eyebrow fed-eyebrow-blue"><span className="ceg-eyebrow-mark" /><span>The Challenge</span></div>
+            <div className="ceg-eyebrow fed-eyebrow-blue"><span className="ceg-eyebrow-mark" /><span>{project.challenge ? "The Challenge" : "Project Overview"}</span></div>
             <p className="prj-detail-body">{project.challenge || project.blurb}</p>
           </div>
           {project.approach && (
@@ -105,7 +110,7 @@ function DetailContent({ project }) {
 
         {/* Sidebar */}
         <aside className="prj-detail-sidebar">
-          {project.scope && (
+          {project.scope && project.scope.length > 0 && (
             <div className="prj-detail-sidebar-card">
               <div className="prj-detail-sidebar-label">Scope of Work</div>
               <ul className="prj-detail-scope-list">
@@ -123,11 +128,9 @@ function DetailContent({ project }) {
           <div className="prj-detail-sidebar-card">
             <div className="prj-detail-sidebar-label">Project Details</div>
             <div className="prj-detail-sidebar-facts">
-              <div className="prj-detail-fact"><span>Client</span><span>{project.client}</span></div>
-              <div className="prj-detail-fact"><span>State</span><span>{project.state}</span></div>
-              <div className="prj-detail-fact"><span>Year</span><span>{project.year}</span></div>
-              <div className="prj-detail-fact"><span>Market</span><span>{project.market}</span></div>
-              <div className="prj-detail-fact"><span>Division</span><span>{project.tag}</span></div>
+              {[["Client", project.client], ["State", project.state], ["Year", project.year], ["Market", project.market], ["Services", serviceNames(project)]]
+                .filter(([, v]) => v)
+                .map(([k, v]) => (<div key={k} className="prj-detail-fact"><span>{k}</span><span>{v}</span></div>))}
             </div>
           </div>
           <div className="prj-detail-sidebar-cta">
@@ -222,11 +225,9 @@ function RelatedProjects({ project, allProjects }) {
                 <img src={imgFor(p)} alt={p.imageAlt || p.title} loading="lazy" />
               </div>
               <div className="prj-card-body">
-                <div className="prj-card-meta">
-                  <span>{p.client}</span><span className="prj-card-dot">·</span><span>{p.year}</span>
-                </div>
+                <div className="prj-card-meta"><span>{p.client || p.state}</span></div>
                 <h3 className="prj-card-title">{p.title}</h3>
-                <span className="prj-card-cta">View Case Study →</span>
+                <span className="prj-card-cta">View Project →</span>
               </div>
             </a>
           ))}
