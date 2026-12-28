@@ -5,9 +5,10 @@ import type { Metadata } from "next"
 // Titles and descriptions follow the client edit package (Section 19-A: every
 // page has one unique, descriptive title and one unique meta description).
 //
-// NOTE: confirm the canonical production domain before launch — the v0/Vercel
-// preview host must never be canonical (Section 19-A).
-export const SITE = "https://www.coastalengineeringgroup.com"
+// The launch domain, confirmed by Zeth on Dec 28, 2026 (Coastal's existing
+// domain; the new site replaces the old one there). The v0/Vercel preview host
+// must never be canonical (Section 19-A). Email stays @coastalengineeringgroup.com.
+export const SITE = "https://www.coastalengineeringllc.com"
 export const ORG_ID = `${SITE}/#organization`
 export const ORG_NAME = "Coastal Engineering Group"
 export const PHONE = "+1-845-328-3178"

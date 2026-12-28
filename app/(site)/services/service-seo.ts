@@ -1,8 +1,6 @@
 import type { Metadata } from "next"
-import { twitterCard } from "@/app/seo"
+import { SITE, twitterCard } from "@/app/seo"
 
-// NOTE: confirm the canonical production domain — using the email domain for now.
-const SITE = "https://www.coastalengineeringgroup.com"
 const ORG_ID = `${SITE}/#organization`
 const ORG_NAME = "Coastal Engineering Group"
 const PHONE = "+1-845-328-3178"
