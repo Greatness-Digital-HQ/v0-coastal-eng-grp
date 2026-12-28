@@ -24,7 +24,7 @@ type ServiceSeo = {
 
 export const SERVICE_SEO: Record<string, ServiceSeo> = {
   construction: {
-    slug: "construction",
+    slug: "marine-construction",
     name: "Marine Construction",
     serviceType: "Marine Construction",
     metaTitle: "Marine Construction Contractor | Eastern U.S. | Coastal Engineering Group",

@@ -64,8 +64,15 @@ const CAPABILITIES = [
 ];
 
 // The five services agreed on the Dec 23, 2026 call, in display order. The key
-// is the page address (/services/<key>), the filter value on the Projects page,
-// and what projects store in `services`. lib/taxonomy.ts mirrors this list.
+// is the filter value on the Projects page and what projects store in
+// `services`; lib/taxonomy.ts mirrors this list. The page address is
+// serviceHref(key): /services/<key>, except Marine Construction, which lives at
+// /services/marine-construction (Zeth, Dec 28; the old address redirects).
+const SERVICE_PATHS = { construction: "marine-construction" };
+function serviceHref(key) {
+  return `/services/${SERVICE_PATHS[key] || key}`;
+}
+window.serviceHref = serviceHref;
 const DIVISIONS = [
   {
     key: "construction",
@@ -573,7 +580,7 @@ const NAV = {
   about:        { label: "About",       href: "/about" },
   capabilities: { label: "Services", items: [
     { label: "All Services",                               href: "/services" },
-    { label: "Marine Construction",                        href: "/services/construction" },
+    { label: "Marine Construction",                        href: "/services/marine-construction" },
     { label: "Marine Engineering",                         href: "/services/engineering" },
     { label: "Dredging",                                   href: "/services/dredging" },
     { label: "Underwater Inspections",                     href: "/services/inspections" },

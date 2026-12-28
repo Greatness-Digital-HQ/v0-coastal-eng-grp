@@ -22,7 +22,7 @@ export const PAGE_GROUPS: { title: string; pages: SitePage[] }[] = [
     title: "Services",
     pages: [
       { name: "All services", path: "/services", feeds: [] },
-      { name: "Marine Construction", path: "/services/construction", feeds: ["projects"] },
+      { name: "Marine Construction", path: "/services/marine-construction", feeds: ["projects"] },
       { name: "Marine Engineering", path: "/services/engineering", feeds: ["projects"] },
       { name: "Dredging", path: "/services/dredging", feeds: ["projects"] },
       { name: "Underwater Inspections", path: "/services/inspections", feeds: ["projects"] },

@@ -198,15 +198,13 @@ function SvcHero({ d }) {
 
 function SvcServices({ head, services }) {
   return (
-    <section className="fed-section div-services">
+    // White section, no photo and no "What We Do" eyebrow, so the dark
+    // capability cards stand out (Zeth, Dec 28).
+    <section className="fed-section div-services div-services-light">
       <div className="ceg-container">
         <div className="fed-section-head">
-          <div className="ceg-eyebrow fed-eyebrow">
-            <span className="ceg-eyebrow-mark" />
-            <span>What We Do</span>
-          </div>
-          <h2 className="fed-h2 fed-light">{head.h2}</h2>
-          <p className="fed-subhead-light">{head.sub}</p>
+          <h2 className="fed-h2 fed-dark">{head.h2}</h2>
+          <p className="div-services-sub">{head.sub}</p>
         </div>
         <div className="div-services-grid">
           {services.map((svc) => (<SvcCard key={svc.title} svc={svc} />))}

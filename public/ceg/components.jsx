@@ -332,7 +332,7 @@ function MegaPanel({ navKey, item, data, shared }) {
               <a key={f.key || f.name}
                 href={
                   navKey === "capabilities"
-                    ? `/services/${f.key}`
+                    ? window.serviceHref(f.key)
                     : navKey === "markets"
                       ? (f.key === "federal" ? "/markets/federal" : "/markets")
                       : "#"
@@ -977,7 +977,7 @@ function Capabilities({ theme, data }) {
                   ))}
                 </ul>
               )}
-              <a href={`/services/${cap.key}`} className="ceg-division-card-cta">
+              <a href={window.serviceHref(cap.key)} className="ceg-division-card-cta">
                 <span className="ceg-division-card-cta-label">Explore {cap.title}</span>
                 <span className="ceg-division-card-cta-arrow">
                   <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden>
@@ -1015,7 +1015,7 @@ function Divisions({ theme, data }) {
         {/* Section heading removed per Kevin's round 1 review (#23). */}
         <div className="ceg-division-tiles">
           {data.DIVISIONS.map((d, i) => (
-            <a key={d.key} href={`/services/${d.key}`} className="ceg-division-tile">
+            <a key={d.key} href={window.serviceHref(d.key)} className="ceg-division-tile">
               <div
                 className="ceg-division-tile-media"
                 style={{ backgroundImage: `url('${CAP_PHOTOS[d.key]}')` }}
@@ -2045,7 +2045,7 @@ function NarrativeIntro({ data }) {
             {data.DIVISIONS.map((d) => (
               <a
                 key={d.key}
-                href={`/services/${d.key}`}
+                href={window.serviceHref(d.key)}
                 className="ceg-services-box"
                 style={{ backgroundImage: `url('${CAP_PHOTOS[d.key]}')` }}
               >
