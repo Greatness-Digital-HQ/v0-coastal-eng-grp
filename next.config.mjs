@@ -37,6 +37,22 @@ const nextConfig = {
       { source: "/services/marine-services", destination: "/services", statusCode: 301 },
       // Marine Construction moved to a clearer address in Dec 2026.
       { source: "/services/construction", destination: "/services/marine-construction", statusCode: 301 },
+      // Pages on Coastal's old site at this domain (from its pages-sitemap.xml,
+      // Dec 28, 2026), each sent to the closest page on the new site so saved
+      // links and search results keep working after launch.
+      { source: "/capabilities", destination: "/services", statusCode: 301 },
+      { source: "/qa-qc-services", destination: "/safety-quality", statusCode: 301 },
+      { source: "/bulkheads-piers-seawalls", destination: "/services/marine-construction", statusCode: 301 },
+      { source: "/scanning-rov-technical-services", destination: "/services/inspections", statusCode: 301 },
+      { source: "/salvage", destination: "/services/diving", statusCode: 301 },
+      { source: "/dams-reservoirs", destination: "/markets", statusCode: 301 },
+      { source: "/bridges-culverts", destination: "/markets", statusCode: 301 },
+      { source: "/water-wastewater", destination: "/markets", statusCode: 301 },
+      { source: "/project-portfolio", destination: "/projects/featured-work", statusCode: 301 },
+      { source: "/projects-2023-updated", destination: "/projects/featured-work", statusCode: 301 },
+      { source: "/team-4", destination: "/leadership", statusCode: 301 },
+      { source: "/contact-8", destination: "/contact", statusCode: 301 },
+      { source: "/engineerdiverprogram", destination: "/careers", statusCode: 301 },
     ]
   },
 }
