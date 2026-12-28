@@ -4,6 +4,7 @@ import { useActionState } from "react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { PasswordInput } from "@/components/ui/password-input"
 import { Label } from "@/components/ui/label"
 import { confirmReset, requestReset, type LoginState } from "./actions"
 
@@ -58,12 +59,12 @@ export function ResetForm({ token, email }: { token: string; email: string }) {
       <input type="email" name="username" value={email} autoComplete="username" readOnly hidden />
       <div className="space-y-2">
         <Label htmlFor="password">New password</Label>
-        <Input id="password" name="password" type="password" autoComplete="new-password" minLength={10} required autoFocus />
+        <PasswordInput id="password" name="password" autoComplete="new-password" minLength={10} required autoFocus />
         <p className="text-xs text-muted-foreground">At least 10 characters.</p>
       </div>
       <div className="space-y-2">
         <Label htmlFor="confirm">Type it again</Label>
-        <Input id="confirm" name="confirm" type="password" autoComplete="new-password" minLength={10} required />
+        <PasswordInput id="confirm" name="confirm" autoComplete="new-password" minLength={10} required />
       </div>
       {state.status === "error" && (
         <p role="alert" className="text-sm text-destructive">
