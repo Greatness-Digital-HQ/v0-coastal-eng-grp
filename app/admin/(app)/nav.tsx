@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Briefcase, Building2, FileText, FolderKanban, Home, Images, Inbox, Newspaper, Settings, UserRound, Users } from "lucide-react"
+import { Bot, Briefcase, Building2, FileText, FolderKanban, Home, Images, Inbox, Newspaper, Settings, UserRound, Users } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 const ITEMS = [
@@ -15,6 +15,7 @@ const ITEMS = [
   { href: "/admin/leadership", label: "Leadership", icon: Building2 },
   { href: "/admin/media", label: "Photos", icon: Images },
   { href: "/admin/settings", label: "Site info", icon: Settings },
+  { href: "/admin/ai-connector", label: "AI assistant", icon: Bot },
 ]
 
 export function AdminNav({ isOwner, newInquiries }: { isOwner: boolean; newInquiries: number }) {

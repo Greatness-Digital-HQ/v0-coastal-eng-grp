@@ -1,3 +1,4 @@
+import { CONNECTOR_ACTOR, inConnector } from "./actor"
 import { and, eq, gt, isNull, lt } from "drizzle-orm"
 import { cookies } from "next/headers"
 import { redirect } from "next/navigation"
@@ -212,13 +213,30 @@ export async function currentUser(): Promise<User | null> {
 }
 
 export async function requireUser(): Promise<User> {
+  if (inConnector()) return connectorUser()
   const user = await currentUser()
   if (!user) redirect("/admin/login")
   return user
 }
 
 export async function requireOwner(): Promise<User> {
+  if (inConnector()) throw new Error("Only a dashboard owner can do this.")
   const user = await requireUser()
   if (user.role !== "owner") redirect("/admin")
   return user
+}
+
+/** The stand-in editor the AI connector acts as (lib/actor.ts). It has no row in users. */
+function connectorUser(): User {
+  return {
+    id: "00000000-0000-0000-0000-000000000000",
+    email: CONNECTOR_ACTOR,
+    name: "AI assistant",
+    role: "editor",
+    disabledAt: null,
+    passwordHash: null,
+    passwordChangedAt: null,
+    lastLoginAt: null,
+    createdAt: new Date(0),
+  }
 }

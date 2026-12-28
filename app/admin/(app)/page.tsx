@@ -1,6 +1,6 @@
 import Link from "next/link"
 import { count, desc, eq, ne } from "drizzle-orm"
-import { ArrowRight, Briefcase, FolderPlus, Inbox, PenLine, Settings } from "lucide-react"
+import { ArrowRight, Bot, Briefcase, FolderPlus, Inbox, PenLine, Settings } from "lucide-react"
 import { db, schema } from "@/db"
 import { requireUser } from "@/lib/auth"
 import { mailTransport } from "@/lib/mail"
@@ -163,6 +163,18 @@ export default async function DashboardHome() {
               </p>
             )}
           </Panel>
+
+          <Link href="/admin/ai-connector" className="group block rounded-xl border border-sky-200 bg-sky-50 p-5 hover:border-sky-300 hover:bg-sky-100/70">
+            <span className="flex items-center gap-2 text-base font-semibold text-sky-950">
+              <Bot className="size-5 text-sky-700" aria-hidden /> Update the site with AI
+            </span>
+            <span className="mt-1.5 block text-sm text-sky-900">
+              Connect ChatGPT or Claude, then ask it to add projects, swap photos or change page text for you.
+            </span>
+            <span className="mt-3 flex items-center gap-1 text-sm font-medium text-sky-700 group-hover:underline">
+              Set up the AI connector <ArrowRight className="size-3.5" aria-hidden />
+            </span>
+          </Link>
 
           <Panel title="Recent changes">
             {activity.length === 0 ? (
