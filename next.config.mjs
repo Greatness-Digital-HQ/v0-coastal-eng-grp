@@ -35,6 +35,8 @@ const nextConfig = {
       { source: "/request-a-bid", destination: "/contact", statusCode: 301 },
       // Fleet & Marine Support was dropped from the five services in Dec 2026.
       { source: "/services/marine-services", destination: "/services", statusCode: 301 },
+      // Marine Construction moved to a clearer address in Dec 2026.
+      { source: "/services/construction", destination: "/services/marine-construction", statusCode: 301 },
     ]
   },
 }

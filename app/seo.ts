@@ -14,6 +14,14 @@ export const PHONE = "+1-845-328-3178"
 
 type PageSeo = { title: string; description: string; path: string }
 
+/** Share image for pages without their own (1200x630, from the homepage hero). */
+export const DEFAULT_SHARE_IMAGE = "/og-default.jpg"
+
+/** Twitter/X card; it falls back to the Open Graph title, description and image. */
+export function twitterCard(image: string = DEFAULT_SHARE_IMAGE): Metadata["twitter"] {
+  return { card: "summary_large_image", images: [image] }
+}
+
 export const PAGE_SEO = {
   home: {
     title: "Coastal Engineering Group | Marine Construction, Dredging & Engineering",
@@ -96,7 +104,9 @@ export function pageMetadata(key: keyof typeof PAGE_SEO): Metadata {
       url,
       siteName: ORG_NAME,
       type: "website",
+      images: [{ url: DEFAULT_SHARE_IMAGE, width: 1200, height: 630, alt: ORG_NAME }],
     },
+    twitter: twitterCard(),
   }
 }
 
@@ -120,8 +130,9 @@ export function detailMetadata(opts: {
       url,
       siteName: ORG_NAME,
       type: opts.type ?? "website",
-      ...(opts.image ? { images: [{ url: opts.image }] } : {}),
+      images: [opts.image ? { url: opts.image } : { url: DEFAULT_SHARE_IMAGE, width: 1200, height: 630, alt: ORG_NAME }],
     },
+    twitter: twitterCard(opts.image || DEFAULT_SHARE_IMAGE),
   }
 }
 

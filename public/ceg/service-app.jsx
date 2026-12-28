@@ -146,24 +146,44 @@ const SERVICE_PAGES = {
   },
 };
 
-// ─── Tooltip-enabled service card (mirrors the diving page) ───────────────────
+// ─── Tooltip-enabled service card ─────────────────────────────────────────────
+// With a mouse, the write-up follows the pointer, just below and to the right
+// of it (flipping left or up near the window's edges), as a white box with
+// dark text (Zeth, Dec 28). Keyboard focus and taps show it under the card.
+const TIP_W = 300;
+const TIP_GAP = 18;
+
 function SvcCard({ svc }) {
   const [open, setOpen] = useSS(false);
+  const [pos, setPos] = useSS(null);
   const ref = useSR(null);
+  const tipRef = useSR(null);
   useSE(() => {
     if (!open) return;
     function handler(e) { if (ref.current && !ref.current.contains(e.target)) setOpen(false); }
     document.addEventListener("mousedown", handler);
     return () => document.removeEventListener("mousedown", handler);
   }, [open]);
+
+  function follow(e) {
+    if (e.pointerType && e.pointerType !== "mouse") return;
+    const h = tipRef.current ? tipRef.current.offsetHeight : 120;
+    let x = e.clientX + TIP_GAP;
+    let y = e.clientY + TIP_GAP;
+    if (x + TIP_W > window.innerWidth - 12) x = e.clientX - TIP_GAP - TIP_W;
+    if (y + h > window.innerHeight - 12) y = e.clientY - TIP_GAP - h;
+    setPos({ x: Math.max(12, x), y: Math.max(12, y) });
+  }
+
   return (
     <div
       ref={ref}
       className={`div-service-card ${open ? "is-active" : ""}`}
-      onMouseEnter={() => setOpen(true)}
-      onMouseLeave={() => setOpen(false)}
+      onPointerEnter={(e) => { setOpen(true); follow(e); }}
+      onPointerMove={follow}
+      onPointerLeave={() => { setOpen(false); setPos(null); }}
       onFocus={() => setOpen(true)}
-      onBlur={() => setOpen(false)}
+      onBlur={() => { setOpen(false); setPos(null); }}
       tabIndex={0}
       role="button"
       aria-expanded={open}
@@ -175,7 +195,13 @@ function SvcCard({ svc }) {
       </div>
       <div className="div-service-title">{svc.title}</div>
       <div className="div-service-desc">{svc.desc}</div>
-      <div className="div-tooltip" role="tooltip" aria-hidden={!open}>
+      <div
+        ref={tipRef}
+        className={`div-tooltip ${pos ? "is-following" : ""}`}
+        style={pos ? { left: pos.x, top: pos.y } : undefined}
+        role="tooltip"
+        aria-hidden={!open}
+      >
         <p>{svc.tooltip}</p>
       </div>
     </div>
@@ -198,15 +224,13 @@ function SvcHero({ d }) {
 
 function SvcServices({ head, services }) {
   return (
-    <section className="fed-section div-services">
+    // White section, no photo and no "What We Do" eyebrow, so the dark
+    // capability cards stand out (Zeth, Dec 28).
+    <section className="fed-section div-services div-services-light">
       <div className="ceg-container">
         <div className="fed-section-head">
-          <div className="ceg-eyebrow fed-eyebrow">
-            <span className="ceg-eyebrow-mark" />
-            <span>What We Do</span>
-          </div>
-          <h2 className="fed-h2 fed-light">{head.h2}</h2>
-          <p className="fed-subhead-light">{head.sub}</p>
+          <h2 className="fed-h2 fed-dark">{head.h2}</h2>
+          <p className="div-services-sub">{head.sub}</p>
         </div>
         <div className="div-services-grid">
           {services.map((svc) => (<SvcCard key={svc.title} svc={svc} />))}

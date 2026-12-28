@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import CegPage from "@/app/CegPage"
-import { serviceMetadata, serviceJsonLd } from "../service-seo"
+import { serviceHeroImage, serviceMetadata, serviceJsonLd } from "../service-seo"
 
 const SERVICE_KEY = "inspections"
 
@@ -13,7 +13,7 @@ export default function ServicePage() {
       {jsonLd && (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       )}
-      <CegPage app="service-app" label="Service page" serviceKey={SERVICE_KEY} />
+      <CegPage app="service-app" label="Service page" serviceKey={SERVICE_KEY} heroImage={serviceHeroImage(SERVICE_KEY)} />
     </>
   )
 }

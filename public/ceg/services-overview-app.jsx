@@ -17,15 +17,11 @@ function ServicesOverviewHero() {
     <section className="div-hero svc-hero">
       <div className="svc-hero-photo" aria-hidden="true" style={{ backgroundImage: "url('/assets/hero-background.webp')" }} />
       <div className="ceg-container">
-        {/* Round 1 (Kevin): the visible H1, paragraph, and button are gone —
-            the hero is just the photo and the "Services" eyebrow. The H1
-            stays for search engines and screen readers, visually hidden. */}
+        {/* Round 1 (Kevin) cut the paragraph and button to keep the hero lean.
+            Zeth (Dec 28) asked for a proper visible title in place of the
+            lone "Services" eyebrow. */}
         <div className="div-hero-inner">
-          <div className="ceg-eyebrow fed-eyebrow">
-            <span className="ceg-eyebrow-mark" />
-            <span>Services</span>
-          </div>
-          <h1 className="ceg-sr-only">Marine Construction, Engineering, Dredging, Underwater Inspection &amp; Diving Services</h1>
+          <h1 className="div-hero-h1">Marine Infrastructure Services</h1>
         </div>
       </div>
     </section>

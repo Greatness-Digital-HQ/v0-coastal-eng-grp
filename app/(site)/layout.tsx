@@ -5,6 +5,13 @@ import "../globals.css"
 import { SITE_ICONS } from "@/app/icons"
 import { SITE } from "@/app/seo"
 import { getSiteContent } from "@/lib/content"
+// Written by scripts/build-ceg.mjs before every build and dev start.
+import manifest from "../ceg-manifest.json"
+
+// Production links the minified, content-hashed copies (cached for a year);
+// development links the sources so edits show on reload.
+const CSS = manifest as Record<string, string>
+const stylesheet = (name: string) => (process.env.NODE_ENV === "production" && CSS[`${name}.css`]) || `/ceg/${name}.css`
 
 const barlow = Barlow({
   subsets: ["latin"],
@@ -50,8 +57,8 @@ export default async function RootLayout({
     <html lang="en" className={`${barlow.variable} ${inter.variable}`}>
       <head>
         {/* CEG stylesheets */}
-        <link rel="stylesheet" href="/ceg/styles.css" />
-        <link rel="stylesheet" href="/ceg/drydock-body.css" />
+        <link rel="stylesheet" href={stylesheet("styles")} />
+        <link rel="stylesheet" href={stylesheet("drydock-body")} />
       </head>
       <body className="antialiased" data-concept="drydock">
         {content && (

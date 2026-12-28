@@ -31,7 +31,8 @@ function AboutHero() {
           ))}
         </div>
       </div>
-      <div className="ceg-about-hero-accent" aria-hidden="true" />
+      {/* The footer's diver drawing, as solid white line art (Zeth, Dec 28). */}
+      <img className="ceg-about-hero-diver" src="/assets/diver-line-white.webp" alt="" aria-hidden="true" />
     </section>
   );
 }

@@ -45,8 +45,30 @@ export function buildCeg() {
     manifest[name] = `/ceg-dist/${out}`
   }
 
+  // The stylesheets too: comments and extra whitespace stripped, and a content
+  // hash in the name so they can be cached for a year like the scripts. The
+  // site layout links the hashed copy in production (key "<name>.css").
+  for (const file of fs.readdirSync(SRC).filter((f) => f.endsWith(".css")).sort()) {
+    const name = file.replace(/\.css$/, "")
+    const css = minifyCss(fs.readFileSync(path.join(SRC, file), "utf8"))
+    const hash = crypto.createHash("sha256").update(css).digest("hex").slice(0, 10)
+    const out = `${name}.${hash}.css`
+    fs.writeFileSync(path.join(OUT, out), css)
+    manifest[`${name}.css`] = `/ceg-dist/${out}`
+  }
+
   fs.writeFileSync(MANIFEST, JSON.stringify(manifest, null, 2) + "\n")
   console.log(`build-ceg: compiled ${Object.keys(manifest).length} files to public/ceg-dist`)
+}
+
+/** Conservative: drops comments and collapses whitespace, never touches values. */
+function minifyCss(css) {
+  return css
+    .replace(/\/\*[\s\S]*?\*\//g, "")
+    .replace(/\s+/g, " ")
+    .replace(/\s*([{};])\s*/g, "$1")
+    .replace(/;}/g, "}")
+    .trim()
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) buildCeg()
