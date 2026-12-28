@@ -4,6 +4,7 @@ import { useActionState } from "react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { PasswordInput } from "@/components/ui/password-input"
 import { Label } from "@/components/ui/label"
 import { requestLink, signInWithPassword, type LoginState } from "./actions"
 
@@ -32,7 +33,7 @@ export function PasswordForm({ next }: { next?: string }) {
             Forgot password?
           </Link>
         </div>
-        <Input id="password" name="password" type="password" autoComplete="current-password" required />
+        <PasswordInput id="password" name="password" autoComplete="current-password" required />
       </div>
       <ErrorLine state={state} />
       <Button type="submit" className="w-full" disabled={pending}>

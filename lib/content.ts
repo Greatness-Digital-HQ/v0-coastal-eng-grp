@@ -1,7 +1,8 @@
-import { unstable_cache, updateTag } from "next/cache"
+import { revalidateTag, unstable_cache, updateTag } from "next/cache"
 import { and, asc, desc, eq, inArray, lte } from "drizzle-orm"
 import { db, hasDatabase, schema } from "@/db"
 import type { NewsArticle, Project } from "@/db/schema"
+import { inConnector } from "./actor"
 import { withDefaults, type PageText } from "./page-text"
 import { marketName, SERVICES } from "./taxonomy"
 
@@ -166,5 +167,7 @@ export async function getSiteContent(): Promise<SiteContent | null> {
 
 /** Call from a dashboard server action after any change to published content. */
 export function contentChanged(): void {
-  updateTag(CONTENT_TAG)
+  // updateTag only works inside a server action; the AI connector is a route handler.
+  if (inConnector()) revalidateTag(CONTENT_TAG, { expire: 0 })
+  else updateTag(CONTENT_TAG)
 }
