@@ -12,7 +12,7 @@ export default function AboutPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <CegPage app="about-app" label="About page" />
+      <CegPage app="about-app" label="About page" heroImage="/assets/about-hero-bg.webp" />
     </>
   )
 }

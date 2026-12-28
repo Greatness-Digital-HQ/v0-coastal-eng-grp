@@ -4893,6 +4893,24 @@ a.ceg-contact-info-val:hover { color: var(--brand); }
 .div-services-light .div-service-icon { color: #5b9bd5; }
 .div-services-light .div-service-desc { font-size: 13px; }
 
+/* Service-page write-ups: white box, dark text. When a mouse is over a card
+   the box follows the pointer (position: fixed, placed by service-app.jsx). */
+.div-services-light .div-tooltip {
+  background: #ffffff;
+  border: 1px solid #d6e0ea;
+  border-radius: 6px;
+  box-shadow: 0 18px 40px -12px rgba(11, 25, 41, 0.45);
+  width: 300px;
+}
+.div-services-light .div-tooltip p { color: #1e293b; font-size: 14px; }
+.div-services-light .div-tooltip.is-following {
+  position: fixed;
+  transform: none;
+  /* Beat the row-based placement rules above, which set top or bottom. */
+  bottom: auto !important; right: auto !important;
+  transition: opacity 0.15s ease;
+}
+
 /* ─── Certifications Strip ───────────────────────────────────────────────── */
 .div-cert-strip {
   background: #ffffff; padding: 72px 0;

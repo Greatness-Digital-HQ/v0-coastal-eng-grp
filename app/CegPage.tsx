@@ -86,9 +86,11 @@ type Props = {
   serviceKey?: string
   /** When true, the route's [slug] param is exposed as window.__CEG_SLUG. */
   useSlug?: boolean
+  /** The page's hero photo, fetched early at high priority (it is the largest thing on screen). */
+  heroImage?: string
 }
 
-export default function CegPage({ app, label, extraData = [], serviceKey, useSlug }: Props) {
+export default function CegPage({ app, label, extraData = [], serviceKey, useSlug, heroImage }: Props) {
   const mounted = useRef(false)
   const [error, setError] = useState<string | null>(null)
   const params = useParams()
@@ -99,6 +101,7 @@ export default function CegPage({ app, label, extraData = [], serviceKey, useSlu
   // Emitted as <link rel="preload"> in the server HTML, so the downloads start
   // before this component hydrates.
   for (const src of scripts) preload(src, { as: "script", crossOrigin: "anonymous" })
+  if (heroImage) preload(heroImage, { as: "image", fetchPriority: "high" })
 
   useEffect(() => {
     if (mounted.current) return

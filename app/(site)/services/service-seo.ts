@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { twitterCard } from "@/app/seo"
 
 // NOTE: confirm the canonical production domain — using the email domain for now.
 const SITE = "https://www.coastalengineeringgroup.com"
@@ -15,6 +16,8 @@ const STATES = [
 
 type ServiceSeo = {
   slug: string
+  /** Hero photo, preloaded; must match heroImg in public/ceg/service-app.jsx. */
+  heroImage: string
   name: string
   serviceType: string
   metaTitle: string
@@ -25,6 +28,7 @@ type ServiceSeo = {
 export const SERVICE_SEO: Record<string, ServiceSeo> = {
   construction: {
     slug: "marine-construction",
+    heroImage: "/assets/marine-engineering.webp",
     name: "Marine Construction",
     serviceType: "Marine Construction",
     metaTitle: "Marine Construction Contractor | Eastern U.S. | Coastal Engineering Group",
@@ -35,6 +39,7 @@ export const SERVICE_SEO: Record<string, ServiceSeo> = {
   },
   engineering: {
     slug: "engineering",
+    heroImage: "/assets/marine-engineering-field.webp",
     name: "Marine Engineering",
     serviceType: "Marine Engineering",
     metaTitle: "Marine & Waterfront Engineering | Coastal Engineering Group",
@@ -45,6 +50,7 @@ export const SERVICE_SEO: Record<string, ServiceSeo> = {
   },
   dredging: {
     slug: "dredging",
+    heroImage: "/assets/dredging-rowena.webp",
     name: "Dredging",
     serviceType: "Dredging",
     metaTitle: "Dredging Contractor | Channels & Sediment | Coastal Engineering Group",
@@ -55,6 +61,7 @@ export const SERVICE_SEO: Record<string, ServiceSeo> = {
   },
   inspections: {
     slug: "inspections",
+    heroImage: "/assets/underwater-inspections.webp",
     name: "Underwater Inspections",
     serviceType: "Underwater Inspection",
     metaTitle: "Underwater Inspections | Bridges, Dams & Waterfront | Coastal",
@@ -65,6 +72,7 @@ export const SERVICE_SEO: Record<string, ServiceSeo> = {
   },
   diving: {
     slug: "diving",
+    heroImage: "/assets/commercial-diving.webp",
     name: "Commercial Diving",
     serviceType: "Commercial Diving",
     metaTitle: "Commercial Diving Contractor | Coastal Engineering Group",
@@ -89,7 +97,9 @@ export function serviceMetadata(key: string): Metadata {
       url,
       siteName: ORG_NAME,
       type: "website",
+      images: [{ url: s.heroImage }],
     },
+    twitter: twitterCard(s.heroImage),
   }
 }
 
@@ -128,4 +138,8 @@ export function serviceJsonLd(key: string): object | null {
       },
     ],
   }
+}
+
+export function serviceHeroImage(key: string): string | undefined {
+  return SERVICE_SEO[key]?.heroImage
 }

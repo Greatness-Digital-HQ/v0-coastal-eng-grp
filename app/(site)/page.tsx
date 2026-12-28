@@ -15,7 +15,7 @@ export default function HomePage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <CegPage app="app" label="Homepage" />
+      <CegPage app="app" label="Homepage" heroImage="/assets/hero-dredge-rowena.webp" />
     </>
   )
 }
