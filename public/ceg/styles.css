@@ -6836,3 +6836,19 @@ a.ceg-contact-info-val:hover { color: var(--brand); }
 @media (max-width: 480px) {
   .ceg-app .ceg-footer-mid { grid-template-columns: 1fr; }
 }
+
+/* Homepage: ADCI membership, just above the footer */
+.adci-member {
+  display: flex; align-items: center; justify-content: center; gap: 36px;
+  padding: 56px 24px; background: #fff;
+}
+.adci-member a { flex: none; }
+.adci-member img { display: block; width: 112px; height: auto; }
+.adci-member p {
+  margin: 0; max-width: 620px; color: #0b1929; text-wrap: balance;
+  font-family: var(--font-barlow, "Barlow", sans-serif); font-size: 26px; font-weight: 700; line-height: 1.35;
+}
+@media (max-width: 640px) {
+  .adci-member { flex-direction: column; gap: 22px; padding: 44px 24px; text-align: center; }
+  .adci-member p { font-size: 21px; }
+}

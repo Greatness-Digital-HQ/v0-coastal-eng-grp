@@ -145,7 +145,7 @@ function SQStandards() {
     <section className="sq-section sq-standards">
       <div className="ceg-container sq-standards-inner">
         <a href="https://www.adc-int.org" target="_blank" rel="noopener noreferrer" className="sq-adci">
-          <img src="/assets/adci-logo.png" alt="Association of Diving Contractors International" width="130" height="173" loading="lazy" />
+          <img src="/assets/adci-member-logo.webp" alt="Association of Diving Contractors International" width="232" height="311" loading="lazy" />
         </a>
         <div>
           <h2 className="sq-h2 sq-dark">ADCI Registered. OSHA Compliant.</h2>
