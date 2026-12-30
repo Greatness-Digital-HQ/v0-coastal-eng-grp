@@ -1,16 +1,5 @@
 import type { Metadata } from "next"
-import { SITE, twitterCard } from "@/app/seo"
-
-const ORG_ID = `${SITE}/#organization`
-const ORG_NAME = "Coastal Engineering Group"
-const PHONE = "+1-845-328-3178"
-
-// Mirrors LICENSED_STATES in /public/ceg/data.jsx — used for schema areaServed.
-// Keep the two lists in sync. (Count pending client confirmation: 12 vs 13 / Ohio.)
-const STATES = [
-  "Maine", "New York", "Connecticut", "New Jersey", "Pennsylvania", "Delaware",
-  "Maryland", "Virginia", "North Carolina", "South Carolina", "Georgia", "Florida", "Ohio",
-]
+import { SITE, ORG_ID, ORG_NAME, LICENSED_STATES, twitterCard, organizationJsonLd } from "@/app/seo"
 
 type ServiceSeo = {
   slug: string
@@ -105,18 +94,12 @@ export function serviceJsonLd(key: string): object | null {
   const s = SERVICE_SEO[key]
   if (!s) return null
   const url = `${SITE}/services/${s.slug}`
-  const areaServed = STATES.map((name) => ({ "@type": "State", name }))
+  const areaServed = LICENSED_STATES.map((name) => ({ "@type": "State", name }))
+  const { "@context": _context, ...organization } = organizationJsonLd() as Record<string, unknown>
   return {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "Organization",
-        "@id": ORG_ID,
-        name: ORG_NAME,
-        url: SITE,
-        telephone: PHONE,
-        areaServed,
-      },
+      organization,
       {
         "@type": "Service",
         "@id": `${url}#service`,

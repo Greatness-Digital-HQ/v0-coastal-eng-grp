@@ -1931,7 +1931,7 @@ function Locations() {
             <div className="ceg-location-divider" />
             <div className="ceg-location-details">
               <div>845-328-3178</div>
-              <div>info@coastalenggroup.com</div>
+              <div>info@coastalengineeringgroup.com</div>
             </div>
           </div>
 

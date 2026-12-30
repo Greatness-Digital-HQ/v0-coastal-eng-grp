@@ -33,7 +33,6 @@ export const metadata: Metadata = {
   },
   description:
     "Marine construction, dredging, commercial diving, underwater inspection and waterfront engineering throughout the Eastern United States.",
-  generator: "v0.app",
   // The logo's C mark on a white tile (public/favicon.ico, icon-*.png), so it
   // reads on light and dark browser tabs alike.
   icons: SITE_ICONS,
@@ -70,8 +69,11 @@ export default async function RootLayout({
         )}
         {children}
         {process.env.NODE_ENV === "production" && <Analytics />}
-        {/* Greatness Digital client-review widget, for the client's site review pass. */}
-        <script src="https://feedback.greatnessdigital.com/r/v1/embed.js" data-project="pk_EeajXfbnnhbDdj6v" async />
+        {/* Client-review widget, off on the live site. To bring it back for a
+            review round, set REVIEW_WIDGET to "on" in Vercel and redeploy. */}
+        {process.env.REVIEW_WIDGET === "on" && (
+          <script src="https://feedback.greatnessdigital.com/r/v1/embed.js" data-project="pk_EeajXfbnnhbDdj6v" async />
+        )}
       </body>
     </html>
   )

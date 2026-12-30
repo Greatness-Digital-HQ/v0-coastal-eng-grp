@@ -1,14 +1,14 @@
 import type { Metadata } from "next"
 import CegPage from "@/app/CegPage"
-import { pageMetadata, breadcrumbJsonLd } from "@/app/seo"
+import { pageMetadata, breadcrumbJsonLd, webPageJsonLd } from "@/app/seo"
 
 export const metadata: Metadata = pageMetadata("about")
 
 export default function AboutPage() {
-  const jsonLd = breadcrumbJsonLd([
+  const jsonLd = [webPageJsonLd("AboutPage", "about"), breadcrumbJsonLd([
     { name: "Home", path: "/" },
     { name: "About", path: "/about" },
-  ])
+  ])]
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />

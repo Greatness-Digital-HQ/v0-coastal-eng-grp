@@ -1,16 +1,16 @@
 import type { Metadata } from "next"
 import CegPage from "@/app/CegPage"
-import { pageMetadata, organizationJsonLd, SITE, ORG_NAME } from "@/app/seo"
+import { pageMetadata, organizationJsonLd, websiteJsonLd } from "@/app/seo"
+import { getSiteContent } from "@/lib/content"
 
 export const metadata: Metadata = pageMetadata("home")
 
-export default function HomePage() {
+export default async function HomePage() {
+  const content = await getSiteContent()
+  const { "@context": _context, ...organization } = organizationJsonLd(content?.contact) as Record<string, unknown>
   const jsonLd = {
     "@context": "https://schema.org",
-    "@graph": [
-      organizationJsonLd(),
-      { "@type": "WebSite", url: SITE, name: ORG_NAME },
-    ],
+    "@graph": [organization, websiteJsonLd()],
   }
   return (
     <>
