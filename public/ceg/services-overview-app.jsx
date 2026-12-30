@@ -21,7 +21,7 @@ function ServicesOverviewHero() {
             Zeth (Dec 28) asked for a proper visible title in place of the
             lone "Services" eyebrow. */}
         <div className="div-hero-inner">
-          <h1 className="div-hero-h1">Marine Infrastructure Services</h1>
+          <h1 className="div-hero-h1"><window.FocusTitle>Marine Infrastructure Services</window.FocusTitle></h1>
         </div>
       </div>
     </section>

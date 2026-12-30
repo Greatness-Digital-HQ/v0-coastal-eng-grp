@@ -17,7 +17,7 @@ function CareersHero({ data }) {
             <span className="ceg-eyebrow-mark" />
             <span>Careers</span>
           </div>
-          <h1 className="prj-archive-h1">{c.pitch}</h1>
+          <h1 className="prj-archive-h1"><window.FocusTitle>{c.pitch}</window.FocusTitle></h1>
           <p className="prj-archive-lede">{c.lede}</p>
         </div>
       </div>

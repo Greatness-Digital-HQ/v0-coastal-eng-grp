@@ -42,7 +42,7 @@ function ThankYouApp() {
               <span className="ty-check" aria-hidden="true">
                 <svg width="30" height="30" viewBox="0 0 28 28" fill="none"><path d="M6 14.5l5 5 11-12" stroke="currentColor" strokeWidth="2.6" strokeLinecap="square" /></svg>
               </span>
-              <h1 className="prj-archive-h1 ty-h1">Thank you for contacting us{first && `, ${first}`}.</h1>
+              <h1 className="prj-archive-h1 ty-h1"><window.FocusTitle>Thank you for contacting us{first && `, ${first}`}.</window.FocusTitle></h1>
               <p className="prj-archive-lede">
                 {sent ? "Your message is with our team. Someone from Coastal will follow up with you using the details below."
                   : "Someone from Coastal will follow up with you."}

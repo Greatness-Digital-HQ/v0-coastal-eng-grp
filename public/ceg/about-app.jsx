@@ -25,7 +25,7 @@ function AboutHero() {
     <section className="ceg-about-hero">
       <div className="ceg-container">
         <div className="ceg-about-hero-inner">
-          <h1 className="ceg-h1 serif">{ABOUT_DATA.hero.headline}</h1>
+          <h1 className="ceg-h1 serif"><window.FocusTitle>{ABOUT_DATA.hero.headline}</window.FocusTitle></h1>
           {ABOUT_DATA.hero.lede.map((p, i) => (
             <p key={i} className="ceg-about-hero-lede">{p}</p>
           ))}

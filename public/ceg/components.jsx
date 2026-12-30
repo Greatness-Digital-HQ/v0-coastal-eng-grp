@@ -21,6 +21,39 @@ function useReveal(threshold = 0.15) {
   return ref;
 }
 
+// ─── Focus title ─────────────────────────────────────────────────────────────
+// Page titles come into focus letter by letter: each letter starts small and
+// blurred and sharpens into place (after Hyperiux's "focus-text", rebuilt in
+// CSS so the site needs no animation library). Words stay whole so lines
+// still wrap normally, and the title's text reads the same to search engines
+// and screen readers. <br> and <em> inside the title are kept.
+function FocusTitle({ children }) {
+  let i = 0;
+  const split = (node, key) => {
+    if (node == null || typeof node === "boolean") return null;
+    if (typeof node === "string" || typeof node === "number") {
+      return String(node).split(/(\s+)/).map((part, w) => {
+        if (!part) return null;
+        if (/^\s+$/.test(part)) return " ";
+        return (
+          <span className="ceg-focus-word" key={`${key}-${w}`}>
+            {Array.from(part).map((ch, c) => (
+              <span className="ceg-focus-char" key={c} style={{ "--i": i++ }}>{ch}</span>
+            ))}
+          </span>
+        );
+      });
+    }
+    if (Array.isArray(node)) return node.map((n, k) => split(n, `${key}.${k}`));
+    if (React.isValidElement(node)) {
+      if (node.type === "br" || !node.props.children) return React.cloneElement(node, { key });
+      return React.cloneElement(node, { key }, split(node.props.children, key));
+    }
+    return node;
+  };
+  return <span className="ceg-focus-title">{split(children, "t")}</span>;
+}
+
 // ─── Utilities ──────────────────────────────────────────────────────────────
 function applyThemeVars(theme) {
   const c = theme.colors;
@@ -438,8 +471,10 @@ function HeroStats({ theme, data }) {
       <div className="ceg-hero-video-scrim" />
       <div className="ceg-container ceg-hero-stats-center">
         <h1 className="ceg-h1 serif">
-          {t.heroLine1}<br />
-          {after === null ? before : <>{before}<em>{t.heroEmphasis}</em>{after}</>}
+          <FocusTitle>
+            {t.heroLine1}<br />
+            {after === null ? before : <>{before}<em>{t.heroEmphasis}</em>{after}</>}
+          </FocusTitle>
         </h1>
         <p className="ceg-hero-lede">{t.heroLede}</p>
         <div className="ceg-hero-ctas">
@@ -1757,9 +1792,9 @@ function FeaturedProjects({ theme, data }) {
   return (
     <section id="featured-projects" className="ceg-section ceg-featured-projects">
       <div className="ceg-container">
-        <div className="ceg-featured-projects-head ceg-reveal-fade-up" ref={headRef}>
+        <div className="ceg-featured-projects-head ceg-reveal-fade-up ceg-title-reveal-scroll" ref={headRef}>
           <Eyebrow accent>Projects</Eyebrow>
-          <h2 className="ceg-h2">Selected Marine Infrastructure Projects</h2>
+          <h2 className="ceg-h2"><span className="ceg-title-reveal">Selected Marine Infrastructure Projects</span></h2>
           <p className="ceg-featured-projects-subhead">
             Representative work across marine construction, marine engineering, dredging, underwater inspections, and commercial diving.
           </p>
@@ -2028,13 +2063,14 @@ const HEX_RADIUS_DIAGONAL = 32.7;
 function NarrativeIntro({ data }) {
   const markets = (data && data.MARKETS) || [];
   const diagramRef = useReveal(0.25);
+  const statementRef = useReveal(0.4);
 
   return (
     <section className="ceg-section ceg-narrative-intro">
       <div className="ceg-container">
         <div className="ceg-narrative-split">
-          <h2 className="ceg-h2 ceg-narrative-statement">
-            {homeText().introHeading}
+          <h2 className="ceg-h2 ceg-narrative-statement ceg-title-reveal-scroll" ref={statementRef}>
+            <span className="ceg-title-reveal">{homeText().introHeading}</span>
           </h2>
           <div className="ceg-narrative-copy">
             {homeText().introParagraphs.map((p, i) => (
@@ -2219,7 +2255,7 @@ function IntegratedDelivery() {
 Object.assign(window, {
   submitInquiry,
   applyThemeVars,
-  Eyebrow, Btn, UtilityBar, Nav, Hero, PlaceholderPhoto, MarketPhoto,
+  FocusTitle, Eyebrow, Btn, UtilityBar, Nav, Hero, PlaceholderPhoto, MarketPhoto,
   Capabilities, WhyCEG, FeaturedProjects, Careers, CertificationsBar, Locations, Divisions, Projects, VOSBBand, ClientsStrip, ContactBand, FinalCTA, Footer, MobileMenu,
   NarrativeIntro, IntegratedDelivery, LinkedInIcon, ProjectCard, ProjectCarousel, projectMeta,
 });

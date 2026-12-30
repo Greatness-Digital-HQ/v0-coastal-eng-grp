@@ -117,7 +117,7 @@ function FedHero() {
             <span className="ceg-eyebrow-mark" />
             <span>{FED_DATA.hero.eyebrow}</span>
           </div>
-          <h1 className="fed-hero-h1">{FED_DATA.hero.headline}</h1>
+          <h1 className="fed-hero-h1"><window.FocusTitle>{FED_DATA.hero.headline}</window.FocusTitle></h1>
           <p className="fed-hero-lede">{FED_DATA.hero.lede}</p>
           <div className="fed-hero-btns">
             <a href="/contact" className="fed-btn fed-btn-primary">Request Capabilities Statement →</a>

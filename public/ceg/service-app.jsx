@@ -214,7 +214,7 @@ function SvcHero({ d }) {
       <div className="svc-hero-photo" aria-hidden="true" style={{ backgroundImage: `url('${d.heroImg}')`, ...(d.heroPos && { backgroundPosition: d.heroPos, backgroundAttachment: "scroll" }) }} />
       <div className="ceg-container">
         <div className="div-hero-inner">
-          <h1 className="div-hero-h1">{d.h1}</h1>
+          <h1 className="div-hero-h1"><window.FocusTitle>{d.h1}</window.FocusTitle></h1>
           {[].concat(d.lede).map((p, i) => (<p key={i} className="div-hero-lede">{p}</p>))}
         </div>
       </div>
@@ -284,7 +284,7 @@ function ServiceApp() {
         <main>
           <section className="fed-section">
             <div className="ceg-container" style={{ padding: "80px 0", textAlign: "center" }}>
-              <h1 className="fed-h2 fed-dark">Service not found</h1>
+              <h1 className="fed-h2 fed-dark"><window.FocusTitle>Service not found</window.FocusTitle></h1>
               <p><a href="/" className="div-view-all">Return home →</a></p>
             </div>
           </section>

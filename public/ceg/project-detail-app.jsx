@@ -48,7 +48,7 @@ function DetailHero({ project }) {
           <span className="prj-detail-market" style={{ background: mc.bg, color: mc.text }}>{project.market}</span>
           {project.tag && <span className="prj-detail-tag">{project.tag}</span>}
         </div>
-        <h1 className="prj-detail-h1">{project.title}</h1>
+        <h1 className="prj-detail-h1"><window.FocusTitle>{project.title}</window.FocusTitle></h1>
         <div className="prj-detail-meta-row">
           {window.projectMeta(project).map((v, i) => (
             <React.Fragment key={i}>
