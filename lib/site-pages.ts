@@ -16,6 +16,7 @@ export const PAGE_GROUPS: { title: string; pages: SitePage[] }[] = [
       { name: "Safety & Quality", path: "/safety-quality", feeds: [] },
       { name: "Careers", path: "/careers", feeds: ["text", "careers"], note: "Each position links to its own job posting." },
       { name: "Contact", path: "/contact", feeds: ["settings", "inquiries"], note: "The form's messages arrive in Inquiries." },
+      { name: "Thank you", path: "/contact/thank-you", feeds: ["settings"], note: "Where people land after sending a form. It shows them what they sent." },
     ],
   },
   {

@@ -1222,8 +1222,21 @@ function ClientsStrip({ theme, data }) {
 
 // ─── Contact band + Footer �����─────────────────────────────────────────────────
 // Sends a form to the dashboard's inquiries inbox (app/api/inquiry/route.ts).
+// Once saved, goes to /contact/thank-you, which reads the details back from
+// this tab's session storage; they are never put in the address, where
+// analytics and browser history would keep them.
 // Resolves to { ok: true, ref } or { ok: false, error } and never rejects, so
-// callers only have to show the message.
+// callers only have to show the error.
+function finishInquiry(payload, ref) {
+  const { name, org, email, phone, market, description } = payload;
+  try {
+    sessionStorage.setItem("ceg_inquiry", JSON.stringify({ name, org, email, phone, market, description, ref }));
+  } catch { /* storage blocked: the page shows its general message */ }
+  // Coming back with the Back button should show a fresh form, not "Sending…".
+  window.addEventListener("pageshow", (e) => { if (e.persisted) window.location.reload(); });
+  window.location.assign("/contact/thank-you");
+}
+
 function submitInquiry(payload) {
   return fetch("/api/inquiry", {
     method: "POST",
@@ -1231,20 +1244,18 @@ function submitInquiry(payload) {
     body: JSON.stringify({ ...payload, pageUrl: window.location.pathname }),
   })
     .then((res) => res.json().catch(() => ({})).then((body) => {
-      if (res.ok && body.ok) {
-        // Tells Google Tag Manager (when it's on the page) that a lead came
-        // in, so Analytics can count it as a key event. No form contents.
-        window.dataLayer = window.dataLayer || [];
-        window.dataLayer.push({ event: "generate_lead", form_page: window.location.pathname });
-        return { ok: true, ref: body.ref };
-      }
-      return { ok: false, error: body.error || "Something went wrong sending your message. Please try again, or call us." };
+      if (!res.ok || !body.ok) return { ok: false, error: body.error || "Something went wrong sending your message. Please try again, or call us." };
+      // Tells Google Tag Manager (when it's on the page) that a lead came
+      // in, so Analytics can count it as a key event. No form contents.
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: "generate_lead", form_page: window.location.pathname });
+      finishInquiry(payload, body.ref);
+      return { ok: true, ref: body.ref };
     }))
     .catch(() => ({ ok: false, error: "We couldn't reach the server. Check your connection and try again, or call us." }));
 }
 
 function ContactBand({ theme, data }) {
-  const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [startedAt] = useState(() => Date.now());
@@ -1258,9 +1269,9 @@ function ContactBand({ theme, data }) {
       name: f.get("name"), org: f.get("company"), email: f.get("email"), phone: f.get("phone"),
       market: f.get("market"), description: f.get("summary"), website: f.get("website"),
     }).then((result) => {
+      if (result.ok) return; // on the way to /contact/thank-you
       setSubmitting(false);
-      if (result.ok) setSubmitted(true);
-      else setError(result.error);
+      setError(result.error);
     });
   }
   const textRef = useReveal(0.15);
@@ -1300,43 +1311,26 @@ function ContactBand({ theme, data }) {
         </div>
 
         <form className="ceg-contact-form ceg-reveal-slide-right" ref={formRef} onSubmit={handleSubmit}>
-          {submitted ? (
-            <div className="ceg-contact-thanks">
-              <div className="ceg-contact-thanks-icon">
-                <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-                  <path d="M6 14.5l5 5 11-12" stroke="currentColor" strokeWidth="2" strokeLinecap="square"/>
-                </svg>
-              </div>
-              <div className="ceg-contact-thanks-title">Message received.</div>
-              <div className="ceg-contact-thanks-body">
-                We'll respond within one business day. For urgent
-                response, call {data.CONTACT.phone}.
-              </div>
-            </div>
-          ) : (
-            <>
-              <div className="ceg-form-row ceg-form-row-2">
-                <Field label="Name" name="name" required />
-                <Field label="Company" name="company" required />
-              </div>
-              <div className="ceg-form-row ceg-form-row-2">
-                <Field label="Email" name="email" type="email" required />
-                <Field label="Phone" name="phone" type="tel" />
-              </div>
-              <Field label="Market" name="market" select options={data.MARKETS.map((m) => m.name)} />
-              <Field label="Scope summary" name="summary" textarea required />
-              {/* Spam trap: hidden from people, filled in by bots. */}
-              <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true"
-                style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }} />
-              {error && <p className="ceg-form-error" role="alert">{error}</p>}
-              <button className="ceg-btn ceg-btn-primary ceg-btn-full" type="submit" disabled={submitting}>
-                <span>{submitting ? "Sending…" : "Send to opportunity team"}</span>
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                  <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="square"/>
-                </svg>
-              </button>
-            </>
-          )}
+          <div className="ceg-form-row ceg-form-row-2">
+            <Field label="Name" name="name" required />
+            <Field label="Company" name="company" required />
+          </div>
+          <div className="ceg-form-row ceg-form-row-2">
+            <Field label="Email" name="email" type="email" required />
+            <Field label="Phone" name="phone" type="tel" />
+          </div>
+          <Field label="Market" name="market" select options={data.MARKETS.map((m) => m.name)} />
+          <Field label="Scope summary" name="summary" textarea required />
+          {/* Spam trap: hidden from people, filled in by bots. */}
+          <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true"
+            style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }} />
+          {error && <p className="ceg-form-error" role="alert">{error}</p>}
+          <button className="ceg-btn ceg-btn-primary ceg-btn-full" type="submit" disabled={submitting}>
+            <span>{submitting ? "Sending…" : "Send to opportunity team"}</span>
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="square"/>
+            </svg>
+          </button>
         </form>
       </div>
     </section>
