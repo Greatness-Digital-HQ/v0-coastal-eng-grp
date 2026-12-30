@@ -1521,8 +1521,6 @@ a.ceg-contact-info-val:hover { color: var(--brand); }
   outline: none; border-color: var(--brand);
 }
 .ceg-field.is-error input, .ceg-field.is-error textarea { border-color: var(--accent); }
-.ceg-form-fine { font-size: 12px; color: var(--ink-mute); margin: 12px 0 0; text-align: center; }
-.ceg-form-fine a { text-decoration: underline; }
 
 .ceg-contact-thanks {
   display: flex; flex-direction: column; align-items: center;
@@ -1540,7 +1538,14 @@ a.ceg-contact-info-val:hover { color: var(--brand); }
 }
 .ceg-contact-thanks-body { font-size: 14.5px; color: var(--ink-soft); line-height: 1.55; max-width: 32ch; }
 
-@media (max-width: 880px) { .ceg-contact-grid { grid-template-columns: 1fr; gap: 40px; } }
+/* minmax(0, …) lets the columns shrink below their longest word or input. */
+@media (max-width: 880px) { .ceg-contact-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; } }
+@media (max-width: 560px) {
+  .ceg-contact-info-row { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 14px 0; }
+  .ceg-contact-info-val { font-size: 17px; overflow-wrap: anywhere; }
+  .ceg-contact-form { padding: 24px 20px; }
+  .ceg-form-row-2 { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
 
 /* ─── Footer ──────────────────────────────────────────────────── */
 .ceg-footer {

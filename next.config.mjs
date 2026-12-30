@@ -15,6 +15,18 @@ const nextConfig = {
   },
   async headers() {
     return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+        ],
+      },
+      // No other site may show the dashboard in a frame (clickjacking).
+      {
+        source: "/admin/:path*",
+        headers: [{ key: "X-Frame-Options", value: "DENY" }],
+      },
       // Compiled site scripts carry a content hash in their name (see
       // scripts/build-ceg.mjs), so browsers can keep them for good.
       {

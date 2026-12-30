@@ -39,6 +39,7 @@ try {
   await seedOnce()
   await december2026()
   await noEmDashes()
+  await sharperNavfacPhoto()
   await syncLibrary()
   console.log(`migrate: up to date (${new URL(url).host})`)
 } finally {
@@ -240,6 +241,22 @@ async function noEmDashes() {
   } finally {
     client.release()
   }
+}
+
+// One time, on the first production deploy after Dec 30, 2026: the NAVFAC
+// article's photo was only 195px wide and looked blurry. Skipped if someone has
+// already changed it in the dashboard.
+async function sharperNavfacPhoto() {
+  if (process.env.VERCEL_ENV !== "production") return
+  const { rowCount } = await pool.query(
+    `with claim as (
+       insert into settings (key, value) values ('navfac_photo_2026_12', $1) on conflict (key) do nothing returning key
+     )
+     update news_articles set image = '/assets/cta-diver-crane.webp', updated_at = now()
+     where slug = 'navfac-macc-award-2025' and image = '/assets/diver-city.webp' and exists (select 1 from claim)`,
+    [JSON.stringify(new Date().toISOString())],
+  )
+  if (rowCount) console.log("migrate: NAVFAC article photo replaced")
 }
 
 async function december2026() {

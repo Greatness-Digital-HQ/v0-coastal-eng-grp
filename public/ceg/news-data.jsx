@@ -12,7 +12,7 @@ const BUILTIN_NEWS = [
     author: "CEG Communications",
     readTime: "3 min read",
     excerpt: "Coastal Engineering Group has been awarded a NAVFAC Mid-Atlantic Multiple Award Construction Contract task order for waterfront rehabilitation at a Mid-Atlantic naval installation. Work begins Q3 2025.",
-    image: "/assets/diver-city.webp",
+    image: "/assets/cta-diver-crane.webp",
     tags: ["NAVFAC", "Federal", "Contract Award"],
     body: [
       "Coastal Engineering Group (CEG) has been awarded a task order under the NAVFAC Mid-Atlantic Multiple Award Construction Contract (MACC) for waterfront rehabilitation services at a Mid-Atlantic naval installation. The award represents a continued expansion of CEG's federal waterfront portfolio across the region.",

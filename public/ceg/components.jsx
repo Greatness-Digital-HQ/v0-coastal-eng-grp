@@ -1328,9 +1328,6 @@ function ContactBand({ theme, data }) {
                   <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="square"/>
                 </svg>
               </button>
-              <p className="ceg-form-fine">
-                By submitting you agree to our <a href="#">privacy notice</a>.
-              </p>
             </>
           )}
         </form>
