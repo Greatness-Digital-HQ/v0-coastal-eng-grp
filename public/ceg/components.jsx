@@ -25,17 +25,10 @@ function useReveal(threshold = 0.15) {
 // Page titles come into focus letter by letter: each letter starts small and
 // blurred and sharpens into place (after Hyperiux's "focus-text", rebuilt in
 // CSS so the site needs no animation library). Words stay whole so lines
-// still wrap normally. Screen readers get the plain title once; the split
-// letters are hidden from them. <br> and <em> inside the title are kept.
+// still wrap normally, and the title's text reads the same to search engines
+// and screen readers. <br> and <em> inside the title are kept.
 function FocusTitle({ children }) {
   let i = 0;
-  const textOf = (node) => {
-    if (node == null || typeof node === "boolean") return "";
-    if (typeof node === "string" || typeof node === "number") return String(node);
-    if (Array.isArray(node)) return node.map(textOf).join("");
-    if (React.isValidElement(node)) return node.type === "br" ? " " : textOf(node.props.children);
-    return "";
-  };
   const split = (node, key) => {
     if (node == null || typeof node === "boolean") return null;
     if (typeof node === "string" || typeof node === "number") {
@@ -58,12 +51,7 @@ function FocusTitle({ children }) {
     }
     return node;
   };
-  return (
-    <>
-      <span className="ceg-sr-only">{textOf(children)}</span>
-      <span className="ceg-focus-title" aria-hidden="true">{split(children, "t")}</span>
-    </>
-  );
+  return <span className="ceg-focus-title">{split(children, "t")}</span>;
 }
 
 // ─── Utilities ──────────────────────────────────────────────────────────────
