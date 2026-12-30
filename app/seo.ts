@@ -111,6 +111,12 @@ export const PAGE_SEO = {
       "Contact Coastal Engineering Group regarding marine construction, dredging, engineering, commercial diving, teaming, emergency response or careers.",
     path: "/contact",
   },
+  // Shown after either form is sent. Not for search results: see its page.tsx.
+  contactThanks: {
+    title: "Thank You | Coastal Engineering Group",
+    description: "Your message to Coastal Engineering Group has been received.",
+    path: "/contact/thank-you",
+  },
 } satisfies Record<string, PageSeo>
 
 export function pageMetadata(key: keyof typeof PAGE_SEO): Metadata {

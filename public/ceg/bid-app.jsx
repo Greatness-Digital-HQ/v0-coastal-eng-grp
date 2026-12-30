@@ -58,11 +58,10 @@ function ContactDirectory({ data }) {
 // ─── Form ─────────────────────────────────────────────────────────────────────
 // Saved to the dashboard's inquiries inbox and emailed to the team
 // (app/api/inquiry/route.ts).
-function ContactForm({ data }) {
+function ContactForm() {
   const [form, setForm] = useB({ name: "", email: "", phone: "", description: "", website: "" });
   const [startedAt] = useB(() => Date.now());
   const [sending, setSending] = useB(false);
-  const [sent, setSent] = useB("");
   const [error, setError] = useB("");
   const bind = (key) => ({ value: form[key], onChange: (e) => setForm({ ...form, [key]: e.target.value }) });
 
@@ -71,20 +70,12 @@ function ContactForm({ data }) {
     setSending(true);
     setError("");
     window.submitInquiry({ source: "contact_page", ...form, startedAt }).then((result) => {
+      if (result.ok) return; // on the way to /contact/thank-you
       setSending(false);
-      if (result.ok) setSent(result.ref);
-      else setError(result.error);
+      setError(result.error);
     });
   }
 
-  if (sent) {
-    return (
-      <div className="cnt-sent" role="status">
-        <h2 className="cnt-form-h2">Thank you. Your message has been received.</h2>
-        <p>A Coastal team member will follow up with you. Your reference number is {sent}. For urgent response, call <a href={`tel:${data.CONTACT.phone}`}>{data.CONTACT.phone}</a>.</p>
-      </div>
-    );
-  }
   return (
     <form className="cnt-form" onSubmit={submit}>
       <h2 className="cnt-form-h2">Send Us a Message</h2>
@@ -129,7 +120,7 @@ function ContactApp() {
         </section>
         <ContactDirectory data={data} />
         <section className="cnt-form-section" id="inquiry">
-          <div className="ceg-container"><ContactForm data={data} /></div>
+          <div className="ceg-container"><ContactForm /></div>
         </section>
       </main>
       <window.Footer theme={theme} data={data} />
