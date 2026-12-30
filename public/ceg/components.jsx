@@ -21,6 +21,51 @@ function useReveal(threshold = 0.15) {
   return ref;
 }
 
+// ─── Focus title ─────────────────────────────────────────────────────────────
+// Page titles come into focus letter by letter: each letter starts small and
+// blurred and sharpens into place (after Hyperiux's "focus-text", rebuilt in
+// CSS so the site needs no animation library). Words stay whole so lines
+// still wrap normally. Screen readers get the plain title once; the split
+// letters are hidden from them. <br> and <em> inside the title are kept.
+function FocusTitle({ children }) {
+  let i = 0;
+  const textOf = (node) => {
+    if (node == null || typeof node === "boolean") return "";
+    if (typeof node === "string" || typeof node === "number") return String(node);
+    if (Array.isArray(node)) return node.map(textOf).join("");
+    if (React.isValidElement(node)) return node.type === "br" ? " " : textOf(node.props.children);
+    return "";
+  };
+  const split = (node, key) => {
+    if (node == null || typeof node === "boolean") return null;
+    if (typeof node === "string" || typeof node === "number") {
+      return String(node).split(/(\s+)/).map((part, w) => {
+        if (!part) return null;
+        if (/^\s+$/.test(part)) return " ";
+        return (
+          <span className="ceg-focus-word" key={`${key}-${w}`}>
+            {Array.from(part).map((ch, c) => (
+              <span className="ceg-focus-char" key={c} style={{ "--i": i++ }}>{ch}</span>
+            ))}
+          </span>
+        );
+      });
+    }
+    if (Array.isArray(node)) return node.map((n, k) => split(n, `${key}.${k}`));
+    if (React.isValidElement(node)) {
+      if (node.type === "br" || !node.props.children) return React.cloneElement(node, { key });
+      return React.cloneElement(node, { key }, split(node.props.children, key));
+    }
+    return node;
+  };
+  return (
+    <>
+      <span className="ceg-sr-only">{textOf(children)}</span>
+      <span className="ceg-focus-title" aria-hidden="true">{split(children, "t")}</span>
+    </>
+  );
+}
+
 // ─── Utilities ──────────────────────────────────────────────────────────────
 function applyThemeVars(theme) {
   const c = theme.colors;
@@ -438,10 +483,10 @@ function HeroStats({ theme, data }) {
       <div className="ceg-hero-video-scrim" />
       <div className="ceg-container ceg-hero-stats-center">
         <h1 className="ceg-h1 serif">
-          <span className="ceg-title-reveal">
+          <FocusTitle>
             {t.heroLine1}<br />
             {after === null ? before : <>{before}<em>{t.heroEmphasis}</em>{after}</>}
-          </span>
+          </FocusTitle>
         </h1>
         <p className="ceg-hero-lede">{t.heroLede}</p>
         <div className="ceg-hero-ctas">
@@ -2222,7 +2267,7 @@ function IntegratedDelivery() {
 Object.assign(window, {
   submitInquiry,
   applyThemeVars,
-  Eyebrow, Btn, UtilityBar, Nav, Hero, PlaceholderPhoto, MarketPhoto,
+  FocusTitle, Eyebrow, Btn, UtilityBar, Nav, Hero, PlaceholderPhoto, MarketPhoto,
   Capabilities, WhyCEG, FeaturedProjects, Careers, CertificationsBar, Locations, Divisions, Projects, VOSBBand, ClientsStrip, ContactBand, FinalCTA, Footer, MobileMenu,
   NarrativeIntro, IntegratedDelivery, LinkedInIcon, ProjectCard, ProjectCarousel, projectMeta,
 });

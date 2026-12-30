@@ -54,7 +54,7 @@ function LeadershipHero() {
     <section className="ceg-about-hero">
       <div className="ceg-container">
         <div className="ceg-about-hero-inner">
-          <h1 className="ceg-h1 serif"><span className="ceg-title-reveal">{LEADERSHIP_DATA.headline}</span></h1>
+          <h1 className="ceg-h1 serif"><window.FocusTitle>{LEADERSHIP_DATA.headline}</window.FocusTitle></h1>
           <p className="ceg-about-hero-lede">{LEADERSHIP_DATA.intro}</p>
         </div>
       </div>

@@ -113,7 +113,7 @@ function ArticleDetail({ article, all }) {
         <div className="prj-detail-hero-scrim" />
         <div className="ceg-container nws-detail-hero-inner">
           <span className="nws-cat-badge" style={{ background: cc.bg, color: cc.text }}>{article.category}</span>
-          <h1 className="nws-detail-h1"><span className="ceg-title-reveal">{article.title}</span></h1>
+          <h1 className="nws-detail-h1"><window.FocusTitle>{article.title}</window.FocusTitle></h1>
           <div className="nws-detail-byline">
             <span>{article.author}</span>
             <span className="prj-detail-dot">·</span>

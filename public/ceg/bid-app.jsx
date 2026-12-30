@@ -113,7 +113,7 @@ function ContactApp() {
         <section className="prj-archive-hero cnt-hero">
           <div className="ceg-container">
             <div className="prj-archive-hero-inner">
-              <h1 className="prj-archive-h1 cnt-h1"><span className="ceg-title-reveal">Contact Us</span></h1>
+              <h1 className="prj-archive-h1 cnt-h1"><window.FocusTitle>Contact Us</window.FocusTitle></h1>
               <p className="prj-archive-lede">Call, email, or send a message and the right member of our team will get back to you.</p>
             </div>
           </div>

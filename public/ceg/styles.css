@@ -6917,3 +6917,20 @@ a.ceg-contact-info-val:hover { color: var(--brand); }
 @keyframes ceg-title-text {
   0%, 50% { -webkit-text-fill-color: transparent; text-shadow: none; }
 }
+
+/* ─── Focus title (page titles) ─────────────────────────────────────────────
+   Each letter starts small, faint and blurred and sharpens into place, one
+   after another. Plays once on page load. Reduced motion: titles just show. */
+.ceg-focus-word { display: inline-block; white-space: nowrap; }
+.ceg-focus-char { display: inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+  .ceg-focus-char {
+    animation: ceg-focus-in 1.4s cubic-bezier(.16,1,.3,1) both;
+    animation-delay: calc(0.1s + min(var(--i, 0) * 0.028s, 1.1s));
+    will-change: transform, filter, opacity;
+  }
+}
+@keyframes ceg-focus-in {
+  from { opacity: 0; filter: blur(14px); transform: scale(0.45); }
+  to   { opacity: 1; filter: blur(0);    transform: scale(1); }
+}
