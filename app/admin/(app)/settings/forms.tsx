@@ -30,7 +30,9 @@ export function ContactForm({ initial }: { initial: ContactInput }) {
       <div className="grid gap-4 sm:grid-cols-2">
         <TextField id="phone" label="Phone" required max={40} value={c.phone} onChange={(v) => setC({ ...c, phone: v })} />
         <TextField id="email" label="Public email" required max={200} value={c.email} onChange={(v) => setC({ ...c, email: v })} />
-        <TextField id="linkedin" label="LinkedIn page" className="sm:col-span-2" hint="Leave empty to hide the LinkedIn links." value={c.linkedin} onChange={(v) => setC({ ...c, linkedin: v })} />
+        <TextField id="linkedin" label="LinkedIn page" className="sm:col-span-2" hint="Shown in the footer. Leave any of these three empty to hide its link." value={c.linkedin} onChange={(v) => setC({ ...c, linkedin: v })} />
+        <TextField id="facebook" label="Facebook page" max={300} value={c.facebook ?? ""} onChange={(v) => setC({ ...c, facebook: v })} />
+        <TextField id="instagram" label="Instagram page" max={300} value={c.instagram ?? ""} onChange={(v) => setC({ ...c, instagram: v })} />
       </div>
       <div>
         <p className="mb-2 text-sm font-medium">Locations</p>

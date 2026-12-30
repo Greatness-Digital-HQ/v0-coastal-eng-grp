@@ -611,11 +611,15 @@ const CONTACT = {
   // (coastalengineeringllc.com, same phone and HQ); Kevin to confirm. The
   // footer and contact page show the LinkedIn link only when this is set.
   linkedin: "https://www.linkedin.com/company/coastal-engineering-llc/",
+  // Review note #191; both are linked from the company's current site. Mirrored
+  // in lib/content.ts (SOCIAL_DEFAULTS) and app/seo.ts.
+  facebook: "https://www.facebook.com/coastalengineeringllc/",
+  instagram: "https://www.instagram.com/coastalengineeringllc/",
 };
 
 if (CEG_DB && CEG_DB.contact) {
   const c = CEG_DB.contact;
-  Object.assign(CONTACT, { phone: c.phone, email: c.email, linkedin: c.linkedin, locations: c.locations });
+  Object.assign(CONTACT, { phone: c.phone, email: c.email, linkedin: c.linkedin, facebook: c.facebook ?? CONTACT.facebook, instagram: c.instagram ?? CONTACT.instagram, locations: c.locations });
   if (c.locations[0]) {
     CONTACT.addressLine1 = c.locations[0].line1;
     CONTACT.addressLine2 = c.locations[0].line2;

@@ -63,7 +63,7 @@ function MarketsOverviewHero() {
             <p key={i} className="prj-archive-lede">{p}</p>
           ))}
         </div>
-        <img className="prj-hero-map" src="/assets/service-area-map-dark.svg" alt="Map of Coastal's East Coast service area, with corporate headquarters in Greenwood Lake, NY and the Florida facility in Jacksonville" />
+        <img className="prj-hero-map" src="/assets/service-area-map-dark.svg" alt="Map of Coastal's East Coast service area, with corporate headquarters in Greenwood Lake, NY and the Northern Florida Facility in Jacksonville" />
       </div>
     </section>
   );

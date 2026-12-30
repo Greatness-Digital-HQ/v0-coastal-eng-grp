@@ -214,7 +214,11 @@ export function organizationJsonLd(): object {
         addressCountry: "US",
       },
     },
-    // Mirrors CONTACT.linkedin in public/ceg/data.jsx.
-    sameAs: ["https://www.linkedin.com/company/coastal-engineering-llc/"],
+    // Mirrors the social links in public/ceg/data.jsx.
+    sameAs: [
+      "https://www.linkedin.com/company/coastal-engineering-llc/",
+      "https://www.facebook.com/coastalengineeringllc/",
+      "https://www.instagram.com/coastalengineeringllc/",
+    ],
   }
 }

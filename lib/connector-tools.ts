@@ -11,7 +11,7 @@ import { EMPTY_PROJECT } from "@/app/admin/(app)/projects/defaults"
 import { deleteProject, moveProject, restoreProject, saveProject, type ProjectInput } from "@/app/admin/(app)/projects/actions"
 import { saveContact, type ContactInput } from "@/app/admin/(app)/settings/actions"
 import { CONNECTOR_ACTOR } from "./actor"
-import { todayInNewYork } from "./content"
+import { SOCIAL_DEFAULTS, todayInNewYork } from "./content"
 import { IMAGE_TYPES, MAX_UPLOAD_BYTES, storeImage, type ImageKind } from "./media"
 import { withDefaults, type PageText } from "./page-text"
 import { DIVISION_LABELS, MARKETS, NEWS_CATEGORIES, SERVICES, slugify } from "./taxonomy"
@@ -174,11 +174,11 @@ export const TOOLS = [
       "Change the page text. Send only what changes, in the same shape get_page_text returns: home and careers merge field by field; stats, certs, clients and home.introParagraphs replace the whole list.",
     inputSchema: obj({ changes: { type: "object", description: "Partial page text, e.g. {\"home\": {\"heroLede\": \"…\"}}" } }, ["changes"]),
   },
-  { name: "get_contact", description: "The phone, email, LinkedIn and office addresses shown in every page's header and footer and on Contact.", inputSchema: obj({}), annotations: RO },
+  { name: "get_contact", description: "The phone, email, social links and office addresses shown in every page's header and footer and on Contact.", inputSchema: obj({}), annotations: RO },
   {
     name: "update_contact",
     description: "Change the contact details. Send only what changes; locations replaces the whole list (max 4, each {name, line1, line2}).",
-    inputSchema: obj({ phone: S, email: S, linkedin: S, locations: { type: "array", items: { type: "object", properties: { name: S, line1: S, line2: S } } } }),
+    inputSchema: obj({ phone: S, email: S, linkedin: S, facebook: S, instagram: S, locations: { type: "array", items: { type: "object", properties: { name: S, line1: S, line2: S } } } }),
   },
 
   { name: "list_photos", description: "The photo library, newest first, with where each photo is used.", inputSchema: obj({ kind: { type: "string", enum: ["project", "news", "leader"] } }), annotations: RO },
@@ -521,11 +521,12 @@ export async function callTool(name: string, raw: unknown): Promise<ToolResult> 
     }
     case "get_contact": {
       const [row] = await d.select().from(schema.settings).where(eq(schema.settings.key, "contact"))
-      return row ? json("Contact details:", row.value) : reply("No contact details have been saved yet; the site shows its built-in ones. update_contact needs phone, email and at least one location the first time.")
+      return row ? json("Contact details:", { ...SOCIAL_DEFAULTS, ...(row.value as object) }) : reply("No contact details have been saved yet; the site shows its built-in ones. update_contact needs phone, email and at least one location the first time.")
     }
     case "update_contact": {
       const [row] = await d.select().from(schema.settings).where(eq(schema.settings.key, "contact"))
-      const cur = ((row?.value as ContactInput | undefined) ?? { phone: "", email: "", linkedin: "", locations: [] }) as ContactInput
+      const saved = (row?.value as ContactInput | undefined) ?? { phone: "", email: "", linkedin: "", locations: [] }
+      const cur: ContactInput = { ...SOCIAL_DEFAULTS, ...saved }
       const r = await saveContact(pick(cur, a))
       return r.ok ? reply("Contact details saved. They are live on every page now.") : fail(`Not saved: ${r.error}`)
     }

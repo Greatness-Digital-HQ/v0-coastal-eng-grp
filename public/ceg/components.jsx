@@ -1362,6 +1362,7 @@ function Field({ label, name, type = "text", required, textarea, select, options
 
 // ─── Footer ─────���───────────────────────────────────────────────────────────
 function Footer({ theme, data }) {
+  const social = [["LinkedIn", data.CONTACT.linkedin], ["Facebook", data.CONTACT.facebook], ["Instagram", data.CONTACT.instagram]].filter(([, href]) => href);
   return (
     <footer className="ceg-footer">
       <div className="ceg-container">
@@ -1389,15 +1390,19 @@ function Footer({ theme, data }) {
             <div className="ceg-footer-mid-v">
               <a href={`tel:${data.CONTACT.phone}`}>{data.CONTACT.phone}</a><br/>
               <a href={`mailto:${data.CONTACT.email}`}>{data.CONTACT.email}</a>
-              {data.CONTACT.linkedin && (
-                <>
-                  <br/>
-                  <a href={data.CONTACT.linkedin} target="_blank" rel="noopener noreferrer" className="ceg-footer-linkedin">
-                    <LinkedInIcon /> LinkedIn
-                  </a>
-                </>
-              )}
             </div>
+            {social.length > 0 && (
+              <div className="ceg-footer-mid-v ceg-footer-social">
+                {social.map(([name, href]) => (
+                  <a key={name} href={href} target="_blank" rel="noopener noreferrer">
+                    {name === "LinkedIn" ? <LinkedInIcon /> : (
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fillRule="evenodd" d={SOCIAL_ICONS[name]} /></svg>
+                    )}
+                    {name}
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
           <div className="ceg-footer-mid-block">
             <div className="ceg-footer-mid-h">Hours</div>
@@ -1422,6 +1427,11 @@ function Footer({ theme, data }) {
     </footer>
   );
 }
+
+const SOCIAL_ICONS = {
+  Facebook: "M22 12a10 10 0 10-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 2.89h-2.33v6.99A10 10 0 0022 12z",
+  Instagram: "M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm0 2a3 3 0 00-3 3v10a3 3 0 003 3h10a3 3 0 003-3V7a3 3 0 00-3-3H7zm5 3a5 5 0 110 10 5 5 0 010-10zm0 2a3 3 0 100 6 3 3 0 000-6zm5.3-3.5a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z",
+};
 
 function LinkedInIcon() {
   return (

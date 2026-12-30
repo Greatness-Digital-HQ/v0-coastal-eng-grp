@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { eq } from "drizzle-orm"
 import { db, schema } from "@/db"
 import { requireUser } from "@/lib/auth"
-import type { SiteContact } from "@/lib/content"
+import { SOCIAL_DEFAULTS, type SiteContact } from "@/lib/content"
 import { getRouting, INQUIRY_TYPES } from "@/lib/inquiries"
 import { mailTransport } from "@/lib/mail"
 import { PageHeader, Panel } from "../ui"
@@ -21,7 +21,7 @@ export default async function SettingsPage() {
       <PageHeader title="Site info" description="Contact details shown across the website, and where inquiries are emailed." />
       <div className="space-y-6">
         <Panel title="Contact details">
-          <ContactForm initial={{ ...contact, linkedin: contact.linkedin ?? "", locations: contact.locations.length ? contact.locations : [{ name: "", line1: "", line2: "" }] }} />
+          <ContactForm initial={{ ...SOCIAL_DEFAULTS, ...contact, linkedin: contact.linkedin ?? "", locations: contact.locations.length ? contact.locations : [{ name: "", line1: "", line2: "" }] }} />
         </Panel>
         {me.role === "owner" ? (
           <Panel title="Inquiry routing">

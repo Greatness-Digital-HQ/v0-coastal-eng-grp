@@ -33,7 +33,7 @@ function ProjectsArchive() {
               Explore Coastal Engineering Group’s work across marine construction, marine engineering, dredging, underwater inspections, and commercial diving. From bridges and dams to ports and waterfront facilities, these projects demonstrate how we bring technical expertise, practical field solutions, and a commitment to safety to challenging infrastructure assignments.
             </p>
           </div>
-          <img className="prj-hero-map" src="/assets/service-area-map-dark.svg" alt="Map of Coastal's East Coast service area, with corporate headquarters in Greenwood Lake, NY and the Florida facility in Jacksonville" />
+          <img className="prj-hero-map" src="/assets/service-area-map-dark.svg" alt="Map of Coastal's East Coast service area, with corporate headquarters in Greenwood Lake, NY and the Northern Florida Facility in Jacksonville" />
         </div>
       </section>
 

@@ -8,10 +8,14 @@ import { contentChanged } from "@/lib/content"
 import { INQUIRY_TYPES, type Routing } from "@/lib/inquiries"
 import { audit } from "@/lib/server-utils"
 
+const social = (name: string) => z.union([z.literal(""), z.string().trim().url(`The ${name} address must start with https://`).regex(/^https:\/\//i, `The ${name} address must start with https://`).max(300)])
+
 const Contact = z.object({
   phone: z.string().trim().min(1, "Enter the main phone number.").max(40),
   email: z.string().trim().email("Enter a valid public email address.").max(200),
-  linkedin: z.union([z.literal(""), z.string().trim().url("The LinkedIn address must start with https://").max(300)]),
+  linkedin: social("LinkedIn"),
+  facebook: social("Facebook").optional(),
+  instagram: social("Instagram").optional(),
   locations: z
     .array(z.object({ name: z.string().trim().max(80), line1: z.string().trim().max(120), line2: z.string().trim().max(120) }))
     .max(4),

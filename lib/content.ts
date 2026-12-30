@@ -52,7 +52,13 @@ export type SiteArticle = {
   body: string[]
 }
 
-export type SiteContact = { phone: string; email: string; locations: { name: string; line1: string; line2: string }[]; linkedin: string }
+export type SiteContact = { phone: string; email: string; locations: { name: string; line1: string; line2: string }[]; linkedin: string; facebook?: string; instagram?: string }
+
+/** Used until the dashboard saves its own values (rows saved before these fields existed have none). */
+export const SOCIAL_DEFAULTS = {
+  facebook: "https://www.facebook.com/coastalengineeringllc/",
+  instagram: "https://www.instagram.com/coastalengineeringllc/",
+}
 
 export type SiteContent = {
   projects: SiteProject[]

@@ -49,7 +49,7 @@ function ContactDirectory({ data }) {
             </div>
           </div>
         </div>
-        <img className="cnt-map" src="/assets/service-area-map.svg" alt="Map of Coastal's East Coast service area, with corporate headquarters in Greenwood Lake, NY and the Florida facility in Jacksonville" />
+        <img className="cnt-map" src="/assets/service-area-map.svg" alt="Map of Coastal's East Coast service area, with corporate headquarters in Greenwood Lake, NY and the Northern Florida Facility in Jacksonville" />
       </div>
     </section>
   );

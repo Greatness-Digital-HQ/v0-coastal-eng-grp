@@ -1646,7 +1646,9 @@ a.ceg-contact-info-val:hover { color: var(--brand); }
 /* Round 1: two stacked locations under "Our Locations" (#13, #15). */
 .ceg-footer-location + .ceg-footer-location { margin-top: 14px; }
 .ceg-footer-location strong { color: #fff; font-weight: 600; }
-.ceg-footer-linkedin { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; }
+.ceg-footer-social { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-top: 10px; }
+.ceg-footer-social a { display: inline-flex; align-items: center; gap: 8px; }
+.ceg-footer-social svg { width: 16px; height: 16px; flex: none; }
 @media (max-width: 560px) {
   .ceg-footer-mid { grid-template-columns: 1fr; }
 }
@@ -1778,10 +1780,11 @@ a.ceg-contact-info-val:hover { color: var(--brand); }
 .ceg-mobile-section-h {
   display: flex; justify-content: space-between; align-items: center; width: 100%;
   padding: 22px 28px;
-  font-family: var(--font-barlow, "Barlow", sans-serif);
-  font-size: clamp(22px, 4vw, 30px);
-  font-weight: 800;
-  letter-spacing: -0.01em;
+  /* Inter, not Barlow: Kevin asked for a sharper, less bubbly menu font (review note #34). */
+  font-family: var(--font-inter, "Inter", system-ui, sans-serif);
+  font-size: clamp(21px, 4vw, 27px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
   color: #fff;
   transition: color 0.25s ease, background 0.25s ease, padding-left 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -1840,9 +1843,9 @@ a.ceg-contact-info-val:hover { color: var(--brand); }
   gap: 14px;
 }
 .ceg-mobile-foot > a:first-child {
-  font-family: var(--font-barlow, "Barlow", sans-serif);
-  font-size: 20px;
-  font-weight: 800;
+  font-family: var(--font-inter, "Inter", system-ui, sans-serif);
+  font-size: 19px;
+  font-weight: 700;
   color: #fff;
   text-align: center;
 }
