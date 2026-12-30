@@ -38,6 +38,7 @@ try {
   await addOwners()
   await seedOnce()
   await december2026()
+  await noEmDashes()
   await syncLibrary()
   console.log(`migrate: up to date (${new URL(url).host})`)
 } finally {
@@ -196,6 +197,51 @@ async function seedOnce() {
 // is deleted: replaced rows become drafts, and only rows nobody has edited in
 // the dashboard are touched. Production only, because preview deployments may
 // share the live database.
+// One time, on the first production deploy after Dec 29, 2026: the client asked
+// for no em dashes. Articles take the hand-edited paragraph from news-data.jsx
+// when they still match it; anything else gets a comma.
+async function noEmDashes() {
+  if (process.env.VERCEL_ENV !== "production") return
+  const client = await pool.connect()
+  try {
+    await client.query("begin")
+    const claim = await client.query(
+      "insert into settings (key, value) values ('no_em_dashes_2026_12', $1) on conflict (key) do nothing",
+      [JSON.stringify(new Date().toISOString())],
+    )
+    if (!claim.rowCount) return void (await client.query("rollback"))
+
+    const letters = (t) => t.toLowerCase().replace(/[^a-z0-9]/g, "")
+    const edited = new Map(loadSiteData("news-data.jsx").CEG_NEWS.flatMap((a) => a.body).map((p) => [letters(p), p]))
+    const fix = (t) => (t.includes("\u2014") ? edited.get(letters(t)) ?? t.replace(/\s*\u2014\s*/g, ", ") : t)
+    let changed = 0
+    for (const [table, fields] of [
+      ["news_articles", ["title", "excerpt", "body", "image_alt", "seo_title", "seo_description"]],
+      ["projects", ["title", "blurb", "challenge", "approach", "outcome", "image_alt", "seo_title", "seo_description"]],
+      ["job_openings", ["title", "description"]],
+      ["leaders", ["title", "bio", "responsibility"]],
+    ]) {
+      const { rows } = await client.query(`select id, ${fields.join(", ")} from ${table}`)
+      for (const row of rows) {
+        const next = fields.map((f) => (Array.isArray(row[f]) ? row[f].map(fix) : row[f] && fix(row[f])))
+        if (JSON.stringify(next) === JSON.stringify(fields.map((f) => row[f]))) continue
+        await client.query(
+          `update ${table} set ${fields.map((f, i) => `${f} = $${i + 2}`).join(", ")}, updated_at = now() where id = $1`,
+          [row.id, ...next],
+        )
+        changed++
+      }
+    }
+    await client.query("commit")
+    console.log(`migrate: em dashes removed from ${changed} rows`)
+  } catch (e) {
+    await client.query("rollback")
+    throw e
+  } finally {
+    client.release()
+  }
+}
+
 async function december2026() {
   if (process.env.VERCEL_ENV !== "production") return
   const client = await pool.connect()

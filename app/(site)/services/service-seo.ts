@@ -29,11 +29,11 @@ export const SERVICE_SEO: Record<string, ServiceSeo> = {
     heroImage: "/assets/marine-engineering.webp",
     name: "Marine Construction",
     serviceType: "Marine Construction",
-    metaTitle: "Marine Construction Contractor | Eastern U.S. | Coastal Engineering Group",
+    metaTitle: "Marine Construction Contractor | Eastern U.S. | Coastal",
     metaDescription:
       "Marine construction, waterfront rehabilitation, pile and concrete repair, bulkheads, outfalls, intakes, scour protection and emergency marine work.",
     schemaDescription:
-      "Construction, rehabilitation, and repair of waterfront and submerged infrastructure — piers, docks and wharves; bulkheads, seawalls and sheet-pile structures; pile installation and repair; bridge and structural rehabilitation above and below water; cofferdams, dewatering and construction access; intakes, outfalls and submerged utility crossings; erosion control and scour protection; dam, gate and lock rehabilitation; and marine demolition and emergency repairs throughout the United States.",
+      "Construction, rehabilitation, and repair of waterfront and submerged infrastructure: piers, docks and wharves; bulkheads, seawalls and sheet-pile structures; pile installation and repair; bridge and structural rehabilitation above and below water; cofferdams, dewatering and construction access; intakes, outfalls and submerged utility crossings; erosion control and scour protection; dam, gate and lock rehabilitation; and marine demolition and emergency repairs throughout the United States.",
   },
   engineering: {
     slug: "engineering",
@@ -51,11 +51,11 @@ export const SERVICE_SEO: Record<string, ServiceSeo> = {
     heroImage: "/assets/dredging-rowena.webp",
     name: "Dredging",
     serviceType: "Dredging",
-    metaTitle: "Dredging Contractor | Channels & Sediment | Coastal Engineering Group",
+    metaTitle: "Dredging Contractor | Channels & Sediment | Coastal",
     metaDescription:
       "Mechanical and hydraulic dredging, sediment management, dewatering, handling, disposal coordination, bathymetric support and waterway maintenance.",
     schemaDescription:
-      "Mechanical and hydraulic dredging for channels, basins, lagoons, waterfront facilities and environmental applications — maintenance and capital dredging, environmental and residuals dredging, sediment handling, separation and dewatering, barge, truck, pipeline and disposal coordination, debris and obstruction removal, bathymetric survey coordination and quantity tracking, and turbidity, containment and water-treatment controls throughout the Eastern United States.",
+      "Mechanical and hydraulic dredging for channels, basins, lagoons, waterfront facilities and environmental applications: maintenance and capital dredging, environmental and residuals dredging, sediment handling, separation and dewatering, barge, truck, pipeline and disposal coordination, debris and obstruction removal, bathymetric survey coordination and quantity tracking, and turbidity, containment and water-treatment controls throughout the Eastern United States.",
   },
   inspections: {
     slug: "inspections",

@@ -12,6 +12,7 @@ export const SITE = "https://www.coastalengineeringllc.com"
 export const ORG_ID = `${SITE}/#organization`
 export const ORG_NAME = "Coastal Engineering Group"
 export const PHONE = "+1-845-328-3178"
+const LOGO = `${SITE}/assets/logo-horizontal-highres.png`
 
 type PageSeo = { title: string; description: string; path: string }
 
@@ -33,7 +34,7 @@ export const PAGE_SEO = {
   about: {
     title: "About Coastal Engineering Group | Marine Infrastructure Contractor",
     description:
-      "Veteran-owned marine infrastructure contractor and engineering firm integrating marine construction, dredging, commercial diving, underwater inspection and waterfront engineering across the Eastern United States.",
+      "Veteran-owned marine contractor and engineering firm: construction, dredging, commercial diving, underwater inspection and waterfront engineering.",
     path: "/about",
   },
   leadership: {
@@ -61,7 +62,7 @@ export const PAGE_SEO = {
     path: "/safety-quality",
   },
   federal: {
-    title: "Federal Marine Contractor & Engineering Firm | Coastal Engineering Group",
+    title: "Federal Marine Contractor & Engineering Firm | Coastal",
     description:
       "Veteran-owned marine construction, dredging, commercial diving, underwater inspection and engineering support for federal agencies and prime contractors.",
     path: "/markets/federal",
@@ -137,6 +138,38 @@ export function detailMetadata(opts: {
   }
 }
 
+/** "<page> | Coastal Engineering Group", with a shorter ending when Google would cut it off. */
+export function pageTitle(name: string): string {
+  const options = [`${name} | ${ORG_NAME}`, `${name} | Coastal`]
+  return options.find((t) => t.length <= 65) ?? name
+}
+
+/** Trims a long summary to what search results show, at a sentence or word end. */
+export function metaDescription(text: string, max = 160): string {
+  const t = text.trim()
+  if (t.length <= max) return t
+  const cut = t.slice(0, max)
+  const sentence = cut.search(/[.!?](?=\s[^.!?]*$)/)
+  if (sentence >= 90) return cut.slice(0, sentence + 1)
+  return `${t.slice(0, max - 1).replace(/[\s,;:]+\S*$/, "")}…`
+}
+
+/** Structured data for a news article. */
+export function articleJsonLd(a: { slug: string; title: string; description: string; image?: string; date?: string }): object {
+  const url = `${SITE}/insights/news/${a.slug}`
+  return {
+    "@context": "https://schema.org",
+    "@type": "NewsArticle",
+    headline: a.title,
+    description: a.description,
+    ...(a.date && { datePublished: a.date }),
+    ...(a.image && { image: [new URL(a.image, SITE).href] }),
+    mainEntityOfPage: url,
+    author: { "@type": "Organization", "@id": ORG_ID, name: ORG_NAME, url: SITE },
+    publisher: { "@type": "Organization", "@id": ORG_ID, name: ORG_NAME, logo: { "@type": "ImageObject", url: LOGO } },
+  }
+}
+
 export function breadcrumbJsonLd(trail: { name: string; path: string }[]): object {
   return {
     "@context": "https://schema.org",
@@ -157,7 +190,9 @@ export function organizationJsonLd(): object {
     "@id": ORG_ID,
     name: ORG_NAME,
     url: SITE,
+    logo: LOGO,
     telephone: PHONE,
+    email: "info@coastalengineeringgroup.com",
     description: PAGE_SEO.home.description,
     address: {
       "@type": "PostalAddress",
@@ -166,6 +201,18 @@ export function organizationJsonLd(): object {
       addressRegion: "NY",
       postalCode: "10925",
       addressCountry: "US",
+    },
+    location: {
+      "@type": "Place",
+      name: "Northern Florida Facility",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "1801 E 30th Street",
+        addressLocality: "Jacksonville",
+        addressRegion: "FL",
+        postalCode: "32206",
+        addressCountry: "US",
+      },
     },
     // Mirrors CONTACT.linkedin in public/ceg/data.jsx.
     sameAs: ["https://www.linkedin.com/company/coastal-engineering-llc/"],

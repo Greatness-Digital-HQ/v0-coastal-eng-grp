@@ -14,7 +14,7 @@ const { useState: useLS, useEffect: useLE } = React;
 
 const LEADERSHIP_DATA = {
   headline: "Leadership",
-  intro: "Coastal's leadership team combines engineering, construction, diving, dredging, project controls, and business operations. Each leader is presented with a clear area of responsibility — not only a title.",
+  intro: "Coastal's leadership team combines engineering, construction, diving, dredging, project controls, and business operations. Each leader is presented with a clear area of responsibility, not only a title.",
   leaders: [
     {
       name: "Kevin Reinhard, P.E.",

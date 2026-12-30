@@ -33,7 +33,7 @@ const BUILTIN_NEWS = [
     image: "/assets/marine-construction.webp",
     tags: ["Growth", "Southeast", "Operations"],
     body: [
-      "Coastal Engineering Group has established a permanent operations hub in Jacksonville, Florida — the company's second regional base after its Greenwood Lake, NY headquarters. The expansion positions CEG to better support federal and commercial clients across the Southeast Atlantic and Gulf Coast markets.",
+      "Coastal Engineering Group has established a permanent operations hub in Jacksonville, Florida, the company's second regional base after its Greenwood Lake, NY headquarters. The expansion positions CEG to better support federal and commercial clients across the Southeast Atlantic and Gulf Coast markets.",
       "Jacksonville provides direct access to Naval Station Mayport, NAVFAC Southeast contracting offices, the Port of Jacksonville, and a growing pipeline of coastal infrastructure projects across Florida, Georgia, and the Carolinas.",
       "The hub will support a dedicated dive team, project management staff, and equipment staging for Southeast operations. The company has already completed two federal projects out of the Jacksonville base, with additional task orders currently in negotiation.",
       "\"The Southeast is one of the most active markets for waterfront infrastructure investment in the country,\" noted CEG leadership. \"Having a permanent team and equipment on the ground means faster response times and more competitive pricing for our clients in the region.\"",
@@ -51,12 +51,12 @@ const BUILTIN_NEWS = [
     image: "/assets/commercial-diving.webp",
     tags: ["PE Diving", "Inspection", "Engineering"],
     body: [
-      "The standard model for underwater infrastructure inspection looks like this: a commercial dive team documents conditions, surfaces with footage and photographs, and an engineer reviews the data — sometimes days or weeks later — before issuing a condition report. It's a two-step process built on a handoff.",
-      "CEG operates differently. Our lead divers hold Professional Engineer licenses, which means structural assessment happens in real time, underwater. When a PE diver identifies a defect, they evaluate it with engineering judgment on the spot — not retrospectively from video.",
+      "The standard model for underwater infrastructure inspection looks like this: a commercial dive team documents conditions, surfaces with footage and photographs, and an engineer reviews the data, sometimes days or weeks later, before issuing a condition report. It's a two-step process built on a handoff.",
+      "CEG operates differently. Our lead divers hold Professional Engineer licenses, which means structural assessment happens in real time, underwater. When a PE diver identifies a defect, they evaluate it with engineering judgment on the spot, not retrospectively from video.",
       "The practical impact is significant. A traditional inspection cycle that spans three to six weeks from mobilization to stamped report can be compressed to seven to ten days when the PE is in the water. Repair recommendations are drafted with engineering authority from the first debrief. Owners get actionable data faster.",
-      "There's also a cost dimension. Every additional mobilization to revisit a structure — because the initial report raised questions that required another look — adds cost and schedule. PE-led inspections reduce re-dive rates because the engineering judgment that typically generates follow-up questions is applied during the initial dive.",
+      "There's also a cost dimension. Every additional mobilization to revisit a structure because the initial report raised questions that required another look adds cost and schedule. PE-led inspections reduce re-dive rates because the engineering judgment that typically generates follow-up questions is applied during the initial dive.",
       "For federal clients operating under NAVFAC or USACE oversight, PE-stamped deliverables remove an additional review layer that often adds weeks to approval timelines. The report lands pre-qualified.",
-      "This model isn't appropriate for every inspection — routine Level 1 surveys in straightforward conditions don't necessarily require it. But for structures with known deterioration, complex substructure geometry, or active operational constraints, deploying a PE diver at the front of the project consistently produces better outcomes than the traditional two-step.",
+      "This model isn't appropriate for every inspection. Routine Level 1 surveys in straightforward conditions don't necessarily require it. But for structures with known deterioration, complex substructure geometry, or active operational constraints, deploying a PE diver at the front of the project consistently produces better outcomes than the traditional two-step.",
     ],
   },
   {
@@ -71,7 +71,7 @@ const BUILTIN_NEWS = [
     image: "/assets/federal-project-dam.webp",
     tags: ["Dam Safety", "ASDSO", "State & Local"],
     body: [
-      "Coastal Engineering Group has completed the engineering design package for the Greenwood Lake Dam Rehabilitation project on behalf of the Greenwood Lake Commission in New York. The full PE-stamped design — including spillway redesign, embankment stabilization, and construction documents — has been permitted through the New York State Department of Environmental Conservation (NYSDEC).",
+      "Coastal Engineering Group has completed the engineering design package for the Greenwood Lake Dam Rehabilitation project on behalf of the Greenwood Lake Commission in New York. The full PE-stamped design, including spillway redesign, embankment stabilization, and construction documents, has been permitted through the New York State Department of Environmental Conservation (NYSDEC).",
       "The project began with a full ASDSO-certified dam safety inspection that identified spillway deterioration and embankment stability concerns requiring engineering intervention. CEG's inspection findings drove the design scope directly, eliminating the gap between assessment and solution that typically adds time and cost to dam rehabilitation projects.",
       "\"Greenwood Lake is a recreational resource that a lot of people depend on,\" said the project engineer. \"Getting the permitting right and moving into construction on a defined schedule was the priority, and the integrated inspection-to-design approach let us do that efficiently.\"",
       "The Greenwood Lake Commission is currently advancing toward construction contractor procurement using the CEG-prepared construction document package. CEG is available for construction phase engineering support and QA/QC oversight as the project advances.",
@@ -91,7 +91,7 @@ const BUILTIN_NEWS = [
     body: [
       "Coastal Engineering Group's marine services division has mobilized tug and deck barge assets in support of Atlantic Shores Offshore Wind's cable lay vessel operations off the New Jersey coast. The engagement supports one of the largest offshore wind development projects currently underway on the US East Coast.",
       "CEG is providing dedicated vessel positioning, port-to-site tug escort, and logistics coordination integrated directly with the cable lay vessel's operational schedule. The work requires precise timing around weather windows and coordinated port transits through the Port of New Jersey.",
-      "The Atlantic Shores project represents CEG's continued expansion into offshore energy support — a market segment where the company's combination of marine operations experience, owned vessel assets, and 24/7 response capability provides a meaningful advantage over logistics-only contractors.",
+      "The Atlantic Shores project represents CEG's continued expansion into offshore energy support, a market segment where the company's combination of marine operations experience, owned vessel assets, and 24/7 response capability provides a meaningful advantage over logistics-only contractors.",
       "Marine services support is ongoing through the cable lay campaign, with additional scope options under active discussion for the project's next phases.",
     ],
   },
@@ -107,8 +107,8 @@ const BUILTIN_NEWS = [
     image: "/assets/railroad-bridge-inspection.webp",
     tags: ["Bridge Inspection", "Commercial", "Diving"],
     body: [
-      "Coastal Engineering Group has completed an underwater structural inspection of a CSX Transportation overwater railroad bridge in New York, delivering a PE-stamped condition report within 10 business days of mobilization — with zero disruption to active rail freight operations across the crossing.",
-      "The inspection required evaluating 47 submerged timber pile elements across three span crossings while coordinating around CSX's daily freight schedule. CEG's two-person ADCI dive team, led by a PE diver, conducted real-time structural evaluation at depth — identifying priority repair items and material conditions without requiring a post-dive engineering review cycle.",
+      "Coastal Engineering Group has completed an underwater structural inspection of a CSX Transportation overwater railroad bridge in New York, delivering a PE-stamped condition report within 10 business days of mobilization, with zero disruption to active rail freight operations across the crossing.",
+      "The inspection required evaluating 47 submerged timber pile elements across three span crossings while coordinating around CSX's daily freight schedule. CEG's two-person ADCI dive team, led by a PE diver, conducted real-time structural evaluation at depth, identifying priority repair items and material conditions without requiring a post-dive engineering review cycle.",
       "\"Active railroad bridges present unique access and scheduling constraints,\" noted the project manager. \"The ability to complete the engineering assessment in-water rather than in a follow-up office review is what let us turn the report around in 10 days.\"",
       "CEG has provided the report to CSX with prioritized repair recommendations and engineered repair options for their maintenance planning cycle. The company is available to provide repair design and construction services as the client advances the project.",
     ],

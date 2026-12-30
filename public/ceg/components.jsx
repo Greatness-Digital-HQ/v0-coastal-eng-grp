@@ -387,8 +387,8 @@ function HeroPhoto({ theme, data }) {
           for the working waterfront.
         </h1>
         <p className="ceg-hero-lede">
-          Five integrated divisions — construction, engineering, dredging, marine
-          services, and commercial diving — delivering federal and commercial
+          Five integrated divisions (construction, engineering, dredging, marine
+          services, and commercial diving) delivering federal and commercial
           waterfront work from the Mid-Atlantic up the Eastern Seaboard.
         </p>
         <div className="ceg-hero-ctas">
@@ -485,7 +485,7 @@ function HeroType({ theme, data }) {
           <div className="ceg-hero-type-foot">
             <p className="ceg-hero-lede">
               Marine construction, engineering, dredging, a fleet of tugs and
-              barges, and commercial diving — under one accountable
+              barges, and commercial diving, under one accountable
               veteran-owned company.
             </p>
             <div className="ceg-hero-ctas">
@@ -934,7 +934,7 @@ function Capabilities({ theme, data }) {
           <Eyebrow accent>What We Do</Eyebrow>
           <h2 className="ceg-h2">Integrated Marine Infrastructure Capabilities</h2>
           <p className="ceg-section-lede">
-            Engineering, construction, dredging, commercial diving, and marine support — coordinated through one accountable, self-performing team.
+            Engineering, construction, dredging, commercial diving, and marine support, coordinated through one accountable, self-performing team.
           </p>
         </div>
 
@@ -1176,10 +1176,10 @@ function VOSBBand({ theme, data }) {
       <div className="ceg-container ceg-vosb-grid">
         <div className="ceg-vosb-text">
           <Eyebrow>Veteran-Owned Small Business</Eyebrow>
-          <h2 className="ceg-h2 on-brand">Professional engineers and certified commercial divers — under one roof.</h2>
+          <h2 className="ceg-h2 on-brand">Professional engineers and certified commercial divers, under one roof.</h2>
           <p className="ceg-vosb-lede">
             Our VOSB certification opens direct teaming opportunities on
-            federal set-aside contracts — and brings a culture of mission
+            federal set-aside contracts and brings a culture of mission
             ownership to every project we touch.
           </p>
           <div className="ceg-hero-ctas">
@@ -1268,7 +1268,7 @@ function ContactBand({ theme, data }) {
             Tell us about your project.
           </h2>
           <p className="ceg-section-lede">
-            Send us your scope, drawings, or RFP — our opportunity team
+            Send us your scope, drawings, or RFP. Our opportunity team
             responds within one business day.
           </p>
 
@@ -1547,7 +1547,7 @@ const WHY_ITEMS = [
   {
     num: "02",
     title: "Engineering-Led Execution",
-    body: "Constructability, documentation, risk, and field conditions are considered before work begins — not after problems arise.",
+    body: "Constructability, documentation, risk, and field conditions are considered before work begins, not after problems arise.",
   },
   {
     num: "03",
@@ -1591,7 +1591,7 @@ function WhyCEG({ theme, data }) {
               <Eyebrow accent>Why CEG</Eyebrow>
               <h2 className="ceg-h2 ceg-why-heading">One Firm. Two Disciplines. Better Outcomes.</h2>
               <p className="ceg-why-subhead">
-                Most projects require separate contracts for engineering and construction. Coastal Engineering Group delivers both — under one roof, on one timeline.
+                Most projects require separate contracts for engineering and construction. Coastal Engineering Group delivers both, under one roof, on one timeline.
               </p>
               <a href="/contact" className="ceg-btn ceg-btn-primary ceg-why-cta">Discuss a Project →</a>
             </div>
@@ -1782,7 +1782,7 @@ const PILLARS = [
   },
   {
     title: "Clear Advancement Paths",
-    body: "From tender to supervisor to PE diver — there's a defined path forward here. Growth is built into how we operate, not an afterthought.",
+    body: "From tender to supervisor to PE diver, there's a defined path forward here. Growth is built into how we operate, not an afterthought.",
     icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
       <path d="M12 18V8"/>
       <path d="M8 12l4-4 4 4"/>
@@ -1794,7 +1794,7 @@ const PILLARS = [
   },
   {
     title: "Veteran-Led. Safety First.",
-    body: "Our leadership comes from the armed forces and the field. That means discipline, accountability, and a crew that has each other's backs — above and below the waterline.",
+    body: "Our leadership comes from the armed forces and the field. That means discipline, accountability, and a crew that has each other's backs, above and below the waterline.",
     icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
       <path d="M12 2l8 4v5c0 6-8 8-8 8s-8-2-8-8V6l8-4z"/>
       <path d="M12 11l1.5 3 3.3.5-2.4 2 .6 3.3L12 16.5l-2.9 2.3.6-3.3-2.4-2 3.3-.5L12 11z"/>
@@ -1819,7 +1819,7 @@ function Careers({ theme, data }) {
           {/* LEFT COLUMN — Pitch + CTAs */}
           <div className="ceg-careers-left">
             <p className="ceg-careers-body">
-              Coastal is growing a team of engineers, project managers, divers, operators, and field professionals who want meaningful responsibility, challenging work, and a clear path to advance. You'll take on the kind of marine infrastructure work most firms can't handle — federal facilities, critical waterfront assets, and projects that matter.
+              Coastal is growing a team of engineers, project managers, divers, operators, and field professionals who want meaningful responsibility, challenging work, and a clear path to advance. You'll take on the kind of marine infrastructure work most firms can't handle: federal facilities, critical waterfront assets, and projects that matter.
             </p>
             <p className="ceg-careers-body-short">
               We're hiring across engineering, construction, dredging, commercial diving, and project delivery throughout the Eastern United States.
@@ -2195,7 +2195,7 @@ function IntegratedDelivery() {
           <Eyebrow accent>How We Deliver</Eyebrow>
           <h2 className="ceg-h2">Inspect. Engineer. Build. Maintain.</h2>
           <p className="ceg-section-lede">
-            Coastal's integrated delivery model connects field observations with engineering decisions and construction execution — using the right combination of engineers, project managers, divers, operators, and marine crews.
+            Coastal's integrated delivery model connects field observations with engineering decisions and construction execution, using the right combination of engineers, project managers, divers, operators, and marine crews.
           </p>
         </div>
         <div className="ceg-integrated-steps">

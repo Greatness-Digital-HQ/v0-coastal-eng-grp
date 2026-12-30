@@ -33,7 +33,7 @@ function DD_Masthead({ data }) {
               keep the East Coast operational.
             </h2>
             <div className="dd-masthead-byline">
-              The Waterline is our quarterly company brief — a single page
+              The Waterline is our quarterly company brief: a single page
               of recent work, project numbers, and open positions. Filed
               from Greenwood Lakes, NY · Jacksonville, FL · and points
               between.
@@ -114,7 +114,7 @@ function DD_Masthead({ data }) {
               </g>
             </svg>
             <figcaption>
-              Fig. 01 — Typical pier cross-section: deck, bearing piles,
+              Fig. 01: Typical pier cross-section: deck, bearing piles,
               waterline, and dredged approach channel.
             </figcaption>
           </figure>
@@ -222,7 +222,7 @@ function DD_FeaturedDispatch({ data }) {
             length of the pier. Underwater inspection preceded each work
             window, with NDT verification of every weld below the splash
             zone. Construction was self-performed using company-owned
-            barges, cranes, and deck-mounted pile drivers — eliminating
+            barges, cranes, and deck-mounted pile drivers, eliminating
             third-party scheduling risk on a critical-path federal job.
           </p>
           <p>
@@ -263,7 +263,7 @@ function DD_ProjectLedger({ data }) {
           <p className="dd-section-lede">
             A printed list of recent work. Filterable, sortable in spirit,
             and intentionally without marketing copy. The award column is
-            blank where no award was given — and we leave it blank.
+            blank where no award was given, and we leave it blank.
           </p>
         </header>
 

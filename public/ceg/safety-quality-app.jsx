@@ -117,7 +117,7 @@ function SQPhilosophy() {
             </div>
             <h2 className="sq-h2 sq-dark">Trained for the Conditions No One Else Will Enter</h2>
             <p className="sq-body-copy">
-              Commercial diving is one of the most physically demanding and inherently hazardous occupations in the construction industry. Our safety program isn't built around meeting minimum requirements — it's built around the reality that our teams work in zero-visibility, high-current, and confined underwater environments where margins are thin and preparation is everything.
+              Commercial diving is one of the most physically demanding and inherently hazardous occupations in the construction industry. Our safety program isn't built around meeting minimum requirements. It's built around the reality that our teams work in zero-visibility, high-current, and confined underwater environments where margins are thin and preparation is everything.
             </p>
             <p className="sq-body-copy">
               Every dive operation begins with a job hazard analysis, a detailed dive plan, and a pre-dive safety brief. We maintain fully equipped surface support at all times, and no diver enters the water without a standby diver ready to respond. Our safety officer reviews every project before mobilization.
@@ -169,7 +169,7 @@ function SQCTA() {
         <div className="sq-cta-inner">
           <h2 className="sq-cta-h2">Have Safety or Quality Requirements to Discuss?</h2>
           <p className="sq-cta-lede">
-            Federal, state, or private — we plan and document to NAVFAC, USACE, and project-specific requirements.
+            Federal, state, or private, we plan and document to NAVFAC, USACE, and project-specific requirements.
           </p>
           <div className="sq-cta-btns">
             <a href="/contact" className="ceg-btn sq-btn-primary">Discuss a Project →</a>

@@ -64,7 +64,6 @@ function CareersApp() {
   React.useEffect(() => {
     document.body.dataset.concept = "drydock";
     document.body.dataset.page = "careers";
-    document.title = "Careers — Coastal Engineering Group";
   }, []);
 
   return (

@@ -39,6 +39,7 @@ function ProjectsArchive() {
 
       <div className="prj-archive-body">
         <div className="ceg-container">
+          <h2 className="ceg-sr-only">Projects</h2>
           <div className="prj-service-filter">
             <label htmlFor="prj-service">Filter by service</label>
             <select id="prj-service" value={service} onChange={(e) => setService(e.target.value)}>
