@@ -5,14 +5,34 @@ import type { Metadata } from "next"
 // Titles and descriptions follow the client edit package (Section 19-A: every
 // page has one unique, descriptive title and one unique meta description).
 //
-// The launch domain, confirmed by Zeth on Dec 28, 2026 (Coastal's existing
-// domain; the new site replaces the old one there). The v0/Vercel preview host
-// must never be canonical (Section 19-A). Email stays @coastalengineeringgroup.com.
-export const SITE = "https://www.coastalengineeringllc.com"
+// The launch domain, confirmed by Kevin Reinhard and Zeth on Dec 30, 2026:
+// the new site goes live on coastalengineeringgroup.com. The old domain
+// (coastalengineeringllc.com) forwards here at the domain level in Vercel, and
+// its old page addresses are mapped in next.config.mjs. The v0/Vercel preview
+// host must never be canonical (Section 19-A).
+export const SITE = "https://www.coastalengineeringgroup.com"
 export const ORG_ID = `${SITE}/#organization`
 export const ORG_NAME = "Coastal Engineering Group"
 export const PHONE = "+1-845-328-3178"
 const LOGO = `${SITE}/assets/logo-horizontal-highres.png`
+export const WEBSITE_ID = `${SITE}/#website`
+export const DEFAULT_EMAIL = "info@coastalengineeringgroup.com"
+
+// Licensed states (mirrors LICENSED_STATES in /public/ceg/data.jsx), used for
+// schema areaServed. Keep the two lists in sync.
+export const LICENSED_STATES = [
+  "Maine", "New York", "Connecticut", "New Jersey", "Pennsylvania", "Delaware",
+  "Maryland", "Virginia", "North Carolina", "South Carolina", "Georgia", "Florida", "Ohio",
+]
+
+/** The five services, by name, for schema knowsAbout. */
+const SERVICE_NAMES = ["Marine Construction", "Marine Engineering", "Dredging", "Underwater Inspections", "Commercial Diving"]
+
+const SOCIAL_DEFAULTS = [
+  "https://www.linkedin.com/company/coastal-engineering-llc/",
+  "https://www.facebook.com/coastalengineeringllc/",
+  "https://www.instagram.com/coastalengineeringllc/",
+]
 
 type PageSeo = { title: string; description: string; path: string }
 
@@ -183,16 +203,29 @@ export function breadcrumbJsonLd(trail: { name: string; path: string }[]): objec
   }
 }
 
-export function organizationJsonLd(): object {
+/** Contact details the dashboard can override (Site info page). */
+export type OrgContact = { email?: string | null; phone?: string | null; linkedin?: string | null; facebook?: string | null; instagram?: string | null }
+
+/**
+ * The company, as one schema node with a stable @id. Every page that mentions
+ * the company points at this @id, so search engines read one consistent
+ * record. Pass the dashboard's contact details when they're at hand.
+ */
+export function organizationJsonLd(contact?: OrgContact | null): object {
+  const sameAs = contact
+    ? [contact.linkedin, contact.facebook, contact.instagram].filter((u): u is string => Boolean(u))
+    : SOCIAL_DEFAULTS
+  const telephone = contact?.phone ? `+1-${contact.phone.replace(/^\+?1[-. ]?/, "")}` : PHONE
   return {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": ["Organization", "GeneralContractor"],
     "@id": ORG_ID,
     name: ORG_NAME,
     url: SITE,
-    logo: LOGO,
-    telephone: PHONE,
-    email: "info@coastalengineeringgroup.com",
+    logo: { "@type": "ImageObject", url: LOGO },
+    image: `${SITE}${DEFAULT_SHARE_IMAGE}`,
+    telephone,
+    email: contact?.email || DEFAULT_EMAIL,
     description: PAGE_SEO.home.description,
     address: {
       "@type": "PostalAddress",
@@ -214,11 +247,31 @@ export function organizationJsonLd(): object {
         addressCountry: "US",
       },
     },
-    // Mirrors the social links in public/ceg/data.jsx.
-    sameAs: [
-      "https://www.linkedin.com/company/coastal-engineering-llc/",
-      "https://www.facebook.com/coastalengineeringllc/",
-      "https://www.instagram.com/coastalengineeringllc/",
-    ],
+    areaServed: LICENSED_STATES.map((name) => ({ "@type": "State", name })),
+    knowsAbout: SERVICE_NAMES,
+    sameAs,
   }
+}
+
+/** The site itself, published by the company. */
+export function websiteJsonLd(): object {
+  return { "@type": "WebSite", "@id": WEBSITE_ID, url: SITE, name: ORG_NAME, inLanguage: "en-US", publisher: { "@id": ORG_ID } }
+}
+
+/** A page of a given schema type (AboutPage, ContactPage...) that is about the company. */
+export function webPageJsonLd(type: string, key: keyof typeof PAGE_SEO): object {
+  const p = PAGE_SEO[key]
+  const url = `${SITE}${p.path}`
+  return { "@context": "https://schema.org", "@type": type, "@id": `${url}#webpage`, url, name: p.title, description: p.description, isPartOf: { "@id": WEBSITE_ID }, about: { "@id": ORG_ID } }
+}
+
+/** Leadership as Person nodes that work for the company. */
+export function leadersJsonLd(leaders: { name: string; title: string; image: string | null }[]): object[] {
+  return leaders.map((l) => ({
+    "@type": "Person",
+    name: l.name,
+    jobTitle: l.title,
+    ...(l.image && { image: new URL(l.image, SITE).href }),
+    worksFor: { "@id": ORG_ID },
+  }))
 }

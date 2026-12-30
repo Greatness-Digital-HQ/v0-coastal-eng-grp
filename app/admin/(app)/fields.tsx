@@ -152,7 +152,7 @@ export function SeoFields({
       />
       <div className="rounded-lg border bg-white p-4">
         <p className="mb-2 text-[11px] font-medium tracking-wide text-muted-foreground uppercase">How it may look in Google</p>
-        <p className="truncate text-xs text-slate-600">coastalengineeringllc.com{path}</p>
+        <p className="truncate text-xs text-slate-600">coastalengineeringgroup.com{path}</p>
         <p className="mt-0.5 line-clamp-1 text-lg leading-snug text-[#1a0dab]">{title || fallbackTitle || "Page title"}</p>
         <p className="mt-0.5 line-clamp-2 text-sm text-slate-600">{description || fallbackDescription || "Add a summary or a search description."}</p>
       </div>

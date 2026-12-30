@@ -35,7 +35,7 @@ function DD_Masthead({ data }) {
             <div className="dd-masthead-byline">
               The Waterline is our quarterly company brief: a single page
               of recent work, project numbers, and open positions. Filed
-              from Greenwood Lakes, NY · Jacksonville, FL · and points
+              from Greenwood Lake, NY · Jacksonville, FL · and points
               between.
             </div>
           </div>
