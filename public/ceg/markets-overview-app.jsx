@@ -58,7 +58,7 @@ function MarketsOverviewHero() {
     <section className="prj-archive-hero has-map">
       <div className="ceg-container">
         <div className="prj-archive-hero-inner">
-          <h1 className="prj-archive-h1">Markets We Serve.</h1>
+          <h1 className="prj-archive-h1"><span className="ceg-title-reveal">Markets We Serve.</span></h1>
           {MARKETS_INTRO.map((p, i) => (
             <p key={i} className="prj-archive-lede">{p}</p>
           ))}

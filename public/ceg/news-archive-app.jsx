@@ -105,7 +105,7 @@ function NewsArchive() {
             <span className="ceg-eyebrow-mark" />
             <span>Newsroom</span>
           </div>
-          <h1 className="prj-archive-h1">Coastal News &amp; Industry Insights</h1>
+          <h1 className="prj-archive-h1"><span className="ceg-title-reveal">Coastal News &amp; Industry Insights</span></h1>
           <p className="prj-archive-lede">
             The latest announcements, project milestones, and perspectives from Coastal
             Engineering Group. Explore company news and practical insights from our work in

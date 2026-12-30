@@ -28,7 +28,7 @@ function ProjectsArchive() {
               <span className="ceg-eyebrow-mark" />
               <span>Projects</span>
             </div>
-            <h1 className="prj-archive-h1">Our Work Above and Below the Waterline</h1>
+            <h1 className="prj-archive-h1"><span className="ceg-title-reveal">Our Work Above and Below the Waterline</span></h1>
             <p className="prj-archive-lede">
               Explore Coastal Engineering Group’s work across marine construction, marine engineering, dredging, underwater inspections, and commercial diving. From bridges and dams to ports and waterfront facilities, these projects demonstrate how we bring technical expertise, practical field solutions, and a commitment to safety to challenging infrastructure assignments.
             </p>

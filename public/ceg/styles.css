@@ -6880,3 +6880,40 @@ a.ceg-contact-info-val:hover { color: var(--brand); }
 .ceg-404-home:hover { background: #1c6fbf; }
 .ceg-404 nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 28px; margin-top: 36px; }
 .ceg-404 nav a { color: #1c6fbf; font-weight: 600; }
+
+/* ─── Title reveal ──────────────────────────────────────────────────────────
+   A light blue bar wipes across each line of a heading, and the words appear
+   as it passes. CSS only (no animation library). Page titles play on load;
+   headings marked .ceg-title-reveal-scroll play when they scroll into view.
+   With reduced motion turned on, headings simply show. */
+.ceg-title-reveal {
+  --ceg-title-bar: #5b9bd5;
+  background-image: linear-gradient(var(--ceg-title-bar), var(--ceg-title-bar));
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ceg-title-reveal {
+    animation:
+      ceg-title-bar 1.1s cubic-bezier(.7,0,.3,1) .15s both,
+      ceg-title-text 1.1s linear .15s both;
+  }
+  .ceg-title-reveal-scroll .ceg-title-reveal { animation: none; -webkit-text-fill-color: transparent; }
+  .ceg-title-reveal-scroll.is-revealed .ceg-title-reveal {
+    -webkit-text-fill-color: currentColor;
+    animation:
+      ceg-title-bar 1.1s cubic-bezier(.7,0,.3,1) .1s both,
+      ceg-title-text 1.1s linear .1s both;
+  }
+}
+@keyframes ceg-title-bar {
+  0%   { background-size: 0% 100%;   background-position: 0 0; }
+  45%  { background-size: 100% 100%; background-position: 0 0; }
+  55%  { background-size: 100% 100%; background-position: 100% 0; }
+  100% { background-size: 0% 100%;   background-position: 100% 0; }
+}
+@keyframes ceg-title-text {
+  0%, 50% { -webkit-text-fill-color: transparent; text-shadow: none; }
+}

@@ -74,7 +74,7 @@ function SQHero() {
             <span className="ceg-eyebrow-mark" />
             <span>{SQ_DATA.hero.eyebrow}</span>
           </div>
-          <h1 className="sq-hero-h1">{SQ_DATA.hero.headline}</h1>
+          <h1 className="sq-hero-h1"><span className="ceg-title-reveal">{SQ_DATA.hero.headline}</span></h1>
           <p className="sq-hero-lede">{SQ_DATA.hero.lede}</p>
         </div>
       </div>
