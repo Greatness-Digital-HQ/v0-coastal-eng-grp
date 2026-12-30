@@ -5,6 +5,10 @@ import "../globals.css"
 import { SITE_ICONS } from "@/app/icons"
 import { SITE } from "@/app/seo"
 import { getSiteContent } from "@/lib/content"
+// Google Tag Manager container, set as GTM_ID in Vercel (e.g. GTM-ABC1234).
+// Nothing loads until it's set.
+const GTM_ID = /^GTM-[A-Z0-9]+$/.test(process.env.GTM_ID ?? "") ? process.env.GTM_ID : null
+
 // Written by scripts/build-ceg.mjs before every build and dev start.
 import manifest from "../ceg-manifest.json"
 
@@ -55,11 +59,23 @@ export default async function RootLayout({
   return (
     <html lang="en" className={`${barlow.variable} ${inter.variable}`}>
       <head>
+        {GTM_ID && (
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');`,
+            }}
+          />
+        )}
         {/* CEG stylesheets */}
         <link rel="stylesheet" href={stylesheet("styles")} />
         <link rel="stylesheet" href={stylesheet("drydock-body")} />
       </head>
       <body className="antialiased" data-concept="drydock">
+        {GTM_ID && (
+          <noscript>
+            <iframe src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`} height="0" width="0" style={{ display: "none", visibility: "hidden" }} />
+          </noscript>
+        )}
         {content && (
           <script
             id="ceg-content"
