@@ -1230,9 +1230,16 @@ function submitInquiry(payload) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ ...payload, pageUrl: window.location.pathname }),
   })
-    .then((res) => res.json().catch(() => ({})).then((body) =>
-      res.ok && body.ok ? { ok: true, ref: body.ref }
-        : { ok: false, error: body.error || "Something went wrong sending your message. Please try again, or call us." }))
+    .then((res) => res.json().catch(() => ({})).then((body) => {
+      if (res.ok && body.ok) {
+        // Tells Google Tag Manager (when it's on the page) that a lead came
+        // in, so Analytics can count it as a key event. No form contents.
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: "generate_lead", form_page: window.location.pathname });
+        return { ok: true, ref: body.ref };
+      }
+      return { ok: false, error: body.error || "Something went wrong sending your message. Please try again, or call us." };
+    }))
     .catch(() => ({ ok: false, error: "We couldn't reach the server. Check your connection and try again, or call us." }));
 }
 
