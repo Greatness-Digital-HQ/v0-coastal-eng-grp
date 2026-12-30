@@ -5,13 +5,11 @@
 // the built-in copies in /public/ceg/data.jsx and /public/ceg/news-data.jsx.
 //
 // Projects were rebuilt in Dec 2026 from Coastal's previous website.
-// ⚠ PROVENANCE: the dated announcements below were authored during the original
-// v0 prototype build and have NOT been confirmed by Coastal. Verify each one,
-// or remove it, before launch.
+// The six announcements below were confirmed as real by Zeth on Dec 29, 2026.
 
 import { getSiteContent } from "@/lib/content"
 
-export type DetailSeo = { slug: string; title: string; description: string; metaTitle?: string; image?: string }
+export type DetailSeo = { slug: string; title: string; description: string; metaTitle?: string; image?: string; date?: string }
 
 export const PROJECT_SEO: DetailSeo[] = [
   { slug: "usna-farragut-field-seawall-qaqc", title: "US Naval Academy Seawall Repairs, Farragut Field & Santee Basin", description: "Repairs to the seawall at Farragut Field and the bulkhead along the east side of the Santee River Basin at the US Naval Academy in Annapolis. Coastal provided an underwater QC dive team for inspections and a full-time structural QC specialist on site.", image: "/assets/projects/usna-farragut-field-seawall-qaqc.webp" },
@@ -63,7 +61,7 @@ export async function projectSeo(): Promise<DetailSeo[]> {
 export async function newsSeo(): Promise<DetailSeo[]> {
   const c = await getSiteContent()
   return c
-    ? c.news.map((a) => ({ slug: a.slug, title: a.title, description: a.seoDescription || a.excerpt, metaTitle: a.seoTitle || undefined, image: a.image || undefined }))
+    ? c.news.map((a) => ({ slug: a.slug, title: a.title, description: a.seoDescription || a.excerpt, metaTitle: a.seoTitle || undefined, image: a.image || undefined, date: a.dateISO }))
     : NEWS_SEO
 }
 

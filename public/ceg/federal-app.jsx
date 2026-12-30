@@ -26,7 +26,7 @@ const FED_DATA = {
   advantageCards: [
     {
       title: "VOSB Set-Aside Eligible",
-      body: "As a Veteran-Owned Small Business (VOSB) certified through SBA VetCert, CEG is eligible for NAVFAC and USACE set-aside procurements. Federal agencies with veteran-owned contracting goals have direct incentive to work with us — and so do prime contractors seeking qualified VOSB teaming partners.",
+      body: "As a Veteran-Owned Small Business (VOSB) certified through SBA VetCert, CEG is eligible for NAVFAC and USACE set-aside procurements. Federal agencies with veteran-owned contracting goals have direct incentive to work with us, and so do prime contractors seeking qualified VOSB teaming partners.",
     },
     {
       title: "EM385 Safety Program",
@@ -34,11 +34,11 @@ const FED_DATA = {
     },
     {
       title: "PE-Led Oversight",
-      body: "Licensed Professional Engineers lead every inspection and QA/QC engagement. PE-stamped reports, PE dive supervisors, and PE-signed drawings are standard deliverables — not add-ons. We're licensed in 13 states to support East Coast federal facility coverage.",
+      body: "Licensed Professional Engineers lead every inspection and QA/QC engagement. PE-stamped reports, PE dive supervisors, and PE-signed drawings are standard deliverables, not add-ons. We're licensed in 13 states to support East Coast federal facility coverage.",
     },
     {
       title: "Teaming Ready",
-      body: "CEG actively teams with prime contractors on NAVFAC and USACE MACC vehicles. We bring specialized diving, engineering, and QA/QC capability that most primes cannot self-perform. If you're a prime looking for a compliant VOSB sub — let's talk.",
+      body: "CEG actively teams with prime contractors on NAVFAC and USACE MACC vehicles. We bring specialized diving, engineering, and QA/QC capability that most primes cannot self-perform. If you're a prime looking for a compliant VOSB sub, let's talk.",
     },
   ],
   capabilities: [
@@ -82,7 +82,7 @@ const FED_DATA = {
   projects: [
     {
       badge: "NAVFAC · Maryland",
-      title: "US Naval Academy — Farragut Field Seawall Repair",
+      title: "US Naval Academy: Farragut Field Seawall Repair",
       body: "PE-led underwater QC dive team and full-time structural QC specialist for seawall and bulkhead repairs along the Santee River Basin. EM385-compliant operations throughout.",
       tags: ["QA/QC", "Seawall", "NAVFAC"],
       img: "/assets/diver-helmet.webp",
@@ -98,7 +98,7 @@ const FED_DATA = {
     },
     {
       badge: "Federal Transit · New York",
-      title: "NYC MTA — Inspection, Scanning & ROV Services",
+      title: "NYC MTA: Inspection, Scanning & ROV Services",
       body: "Multi-discipline underwater inspection, sonar scanning, and ROV services for New York City Metropolitan Transportation Authority bridge and waterway infrastructure.",
       tags: ["Inspection", "ROV", "Scanning"],
       img: "/assets/federal-hydrographic.webp",
@@ -204,7 +204,7 @@ function FedAdvantage() {
               <div className="fed-callout-band-h">How VOSB set-asides work on NAVFAC contracts</div>
               <p className="fed-callout-band-body">
                 VOSB status lets CEG compete on contracts reserved exclusively for veteran-owned
-                firms — and to team as a preferred partner on large NAVFAC procurements where
+                firms, and to team as a preferred partner on large NAVFAC procurements where
                 agencies have active small-business participation goals.
                 <a href="/contact"> Request our SAM profile and certifications →</a>
               </p>
@@ -228,7 +228,7 @@ function FedCapabilities() {
           </div>
           <h2 className="fed-h2 fed-light">Full-Spectrum Marine Capability for Federal Projects</h2>
           <p className="fed-subhead-light">
-            From first inspection to final as-built — one contractor, one contract, no gaps.
+            From first inspection to final as-built: one contractor, one contract, no gaps.
           </p>
         </div>
         <div className="fed-caps-grid">
@@ -322,7 +322,7 @@ function FedTeaming() {
             </div>
             <h2 className="fed-h2 fed-light">VOSB Teaming Partners &amp; Prime Contractors</h2>
             <p className="fed-teaming-body">
-              If you're a prime contractor pursuing NAVFAC or USACE work, Coastal Engineering Group is the teaming partner that closes your capability gap. We bring PE-led diving, QA/QC, and marine construction — all VOSB-certified — to joint ventures and subcontracting arrangements across the East Coast.
+              If you're a prime contractor pursuing NAVFAC or USACE work, Coastal Engineering Group is the teaming partner that closes your capability gap. We bring PE-led diving, QA/QC, and marine construction, all VOSB-certified, to joint ventures and subcontracting arrangements across the East Coast.
             </p>
             <p className="fed-teaming-body">
               NAVFAC agencies have active goals for veteran-owned small business participation. Teaming with CEG helps primes meet those goals while adding genuine, self-performing marine capability to the team.

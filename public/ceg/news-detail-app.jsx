@@ -161,7 +161,6 @@ function NewsDetailApp() {
   useNDE(() => {
     document.body.dataset.concept = "drydock";
     document.body.dataset.page = "news-detail";
-    if (article) document.title = article.seoTitle || `${article.title} | Coastal Engineering Group`;
   }, []);
 
   return (

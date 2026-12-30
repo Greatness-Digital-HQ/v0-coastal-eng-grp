@@ -1,5 +1,5 @@
 import { ArrowLeft, Eye } from "lucide-react"
-import CegPage from "@/app/CegPage"
+import CegMount from "@/app/CegMount"
 import type { SiteContent } from "@/lib/content"
 
 // Renders a website page from inside the dashboard, with draft content
@@ -42,7 +42,7 @@ export function PreviewPage({
           <ArrowLeft className="size-4" aria-hidden /> Back to the editor
         </a>
       </div>
-      <CegPage app={app} label="Preview" extraData={extraData} useSlug />
+      <CegMount app={app} label="Preview" extraData={extraData} useSlug />
     </>
   )
 }

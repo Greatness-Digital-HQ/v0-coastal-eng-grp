@@ -6,6 +6,10 @@ const nextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
+  // Read at run time by lib/ceg-render.ts.
+  outputFileTracingIncludes: {
+    "/**": ["./public/ceg-dist/*.js", "./public/vendor/react.js", "./lib/vendor/react-dom-server.js"],
+  },
   images: {
     unoptimized: true,
   },
@@ -32,6 +36,9 @@ const nextConfig = {
       // parameters survive. `statusCode: 301` rather than `permanent: true`
       // because the latter emits a 308; the edit package specifies a 301, and
       // 301 is the more broadly understood permanent redirect for crawlers.
+      // Section addresses without a page of their own.
+      { source: "/projects", destination: "/projects/featured-work", statusCode: 301 },
+      { source: "/insights", destination: "/insights/news", statusCode: 301 },
       { source: "/request-a-bid", destination: "/contact", statusCode: 301 },
       // Fleet & Marine Support was dropped from the five services in Dec 2026.
       { source: "/services/marine-services", destination: "/services", statusCode: 301 },

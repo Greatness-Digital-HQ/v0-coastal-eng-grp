@@ -149,7 +149,7 @@ export function todayInNewYork(): string {
 
 // Also refreshed hourly, so a scheduled article goes live on its date
 // without anyone saving anything.
-const cached = unstable_cache(load, ["ceg-site-content-v3"], { tags: [CONTENT_TAG], revalidate: 3600 })
+const cached = unstable_cache(load, ["ceg-site-content-v4"], { tags: [CONTENT_TAG], revalidate: 3600 })
 
 /**
  * The published content, or null when there is no database or it can't be

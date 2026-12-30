@@ -14,6 +14,9 @@ blank. They are vendored here so the site is self-contained and same-origin.
 | `react-dom.js`| `react-dom@18.3.1/umd/react-dom.production.min.js` |
 | `babel.js`    | `@babel/standalone@7.29.0/babel.min.js`       |
 
+`lib/vendor/react-dom-server.js` (`react-dom@18.3.1/umd/react-dom-server-legacy.browser.production.min.js`)
+is the matching server renderer used by `lib/ceg-render.ts`; keep the versions the same.
+
 Refresh them with the pinned `react-18`, `react-dom-18`, and `@babel/standalone`
 devDependencies in `package.json`.
 

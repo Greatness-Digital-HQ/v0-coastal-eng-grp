@@ -199,7 +199,7 @@ export const TOOLS = [
   { name: "delete_photo", description: "Delete a photo from the library. Refused while any project, article or profile still uses it.", inputSchema: obj({ url: S }, ["url"]), annotations: DESTRUCTIVE },
 ]
 
-export const INSTRUCTIONS = `Edits the Coastal Engineering Group website: projects, news, open positions, leadership profiles, page text, contact details and photos. Changes go live on the website as soon as they are saved, except drafts. Before you publish, delete, or change live text, show the user exactly what will change and get their OK. Use only facts the user gave you. Every change is logged in ${SITE_ADMIN}'s History under "${CONNECTOR_ACTOR}", and the restore_ tools undo the last change to an item.`
+export const INSTRUCTIONS = `Edits the Coastal Engineering Group website: projects, news, open positions, leadership profiles, page text, contact details and photos. Changes go live on the website as soon as they are saved, except drafts. Before you publish, delete, or change live text, show the user exactly what will change and get their OK. Use only facts the user gave you. Never write em dashes; use a comma, colon or full stop instead. Every change is logged in ${SITE_ADMIN}'s History under "${CONNECTOR_ACTOR}", and the restore_ tools undo the last change to an item.`
 
 // ─── Lookups ─────────────────────────────────────────────────────────────────
 

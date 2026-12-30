@@ -252,7 +252,6 @@ function ProjectDetailApp() {
   usePDE(() => {
     document.body.dataset.concept = "drydock";
     document.body.dataset.page = "project-detail";
-    if (project) document.title = project.seoTitle || `${project.title} — Coastal Engineering Group`;
   }, []);
 
   return (
