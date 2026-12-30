@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { SITE, ORG_ID, LICENSED_STATES, twitterCard, organizationJsonLd } from "@/app/seo"
+import { SITE, ORG_ID, ORG_NAME, LICENSED_STATES, twitterCard, organizationJsonLd } from "@/app/seo"
 
 type ServiceSeo = {
   slug: string
